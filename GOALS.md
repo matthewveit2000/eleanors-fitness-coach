@@ -1,6 +1,6 @@
 # Goals — Eleanor
 
-_Last updated: 2026-11-21_
+_Last updated: 2026-11-30_
 
 ## Profile
 - **Age:** 25
@@ -10,6 +10,7 @@ _Last updated: 2026-11-21_
 - **Profession & Shift Schedule:** Registered Nurse — working **12-hour shifts: 6 days in a row ON, followed by 8 days OFF** (14-day rotational cycle).
 - **Training Experience:** Advanced lifter
 - **Wearables:** Apple Watch
+- **Gym:** Yellowstone Fitness, Billings, MT
 
 ## Primary Goals
 - **General Athleticism, Energy & Stamina:** High functional fitness to feel energized through demanding 12-hour shifts and perform at a high level.

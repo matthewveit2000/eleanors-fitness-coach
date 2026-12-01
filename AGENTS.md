@@ -117,7 +117,7 @@ number is a real injury/frustration risk, not just a data-quality nit.
 
 ### 4b. Blood pressure entries
 
-Log in `PROGRESS.md` → "Blood Pressure Log" (newest first; replace the `_no readings yet_` placeholder row on the first entry). Columns: date (Mountain Time, §2), time if given, `systolic/diastolic` in mmHg, pulse if given, and context notes. Never fill in a missing value (pulse, time) — leave `—`. Mirror every new row into the dashboard's Blood Pressure card (§5). Don't diagnose; if a reading is ≥130/80 or ≥180/120, say so plainly and suggest following up with a clinician (urgent care/ER for ≥180/120 with symptoms).
+Log in `PROGRESS.md` → "Blood Pressure Log" (newest first; replace the `_no readings yet_` placeholder row on the first entry). Columns: date (Mountain Time, §2), time if given, `systolic/diastolic` in mmHg, pulse if given, and context notes. Never fill in a missing value (pulse, time) — leave `—`. Mirror every new reading into the dashboard's `BP_LOG` array (newest first, `pulse: null` when not given) — the Progress tab's chart, table and tile all render from it (§5). Don't diagnose; if a reading is ≥130/80 or ≥180/120, say so plainly and suggest following up with a clinician (urgent care/ER for ≥180/120 with symptoms).
 
 ## 5. Every markdown edit requires a *complete* dashboard sync
 
@@ -127,25 +127,26 @@ than no sync — it makes the dashboard internally contradict itself, which is
 harder to spot than a stale-but-consistent dashboard. On every commit that
 touches any source file, update **all** of the following in `dashboard.html`:
 
-- [ ] `NUTRITION_LOG` JS object — add/edit the day's item array
+All dashboard data lives in the `DATA` block at the top of the `<script>`;
+the page renders everything (rings, charts, tables, tiles, averages) from it,
+so you never hand-edit rendered HTML except the workout log.
+
+- [ ] `NUTRITION_LOG` — add/edit the day's item array
 - [ ] `TODAY` — the current Mountain Time date
-- [ ] Workout Log section — one new HTML block per session, in the same
-      `<div class="callout info">...</div>` format as every existing entry
-      (do not introduce a different structure like a bare `<ul><li>` list —
-      grep the file for `class="callout info"` and match it exactly)
-- [ ] Estimated 1RMs table — every exercise row whose `PROGRESS.md` line
-      changed, including confidence label and any ⚠️ flag
-- [ ] **Every** Routine-tab card that mentions the changed exercise — some
-      exercises appear on more than one day (e.g. Leg Extension is on both
-      Day 2 and Day 4). Grep the exercise name in `dashboard.html` after
-      editing and confirm every occurrence changed, not just the first one
-      you found.
-- [ ] "What's Logged So Far" stat tiles — Workout Entries and Meal Entries
-      counts (count real `## ` session headings in `workouts/*.md`,
-      excluding the format-template header and untracked/vacation
-      placeholders; count `NUTRITION_LOG` array items for meals)
-- [ ] Blood Pressure card — one table row per `PROGRESS.md` reading (remove the placeholder row on first entry)
+- [ ] `DAY_STATUS` — mark `partial` / `untracked` days (README coverage rules)
+- [ ] `WEIGH_INS` — newest first, mirrors `PROGRESS.md` weigh-in table
+- [ ] `BP_LOG` — newest first, mirrors `PROGRESS.md` Blood Pressure Log
+- [ ] `WORKOUT_REC` — mirrors `ROUTINE.md` → "Today's Recommendation" (§11)
+- [ ] Workout log (Train tab, `id="workout-log"`) — one new block per logged
+      session, newest first, in the same `<div class="callout info">...</div>`
+      format as every existing entry (grep `class="callout info"` and match it)
+- [ ] If a logged lift changes an e1RM in `PROGRESS.md`, make sure today's
+      `WORKOUT_REC` load guidance for that exercise agrees with it
 - [ ] Header `sync-note` "last updated" date
+
+After editing, open the page (e.g. with Playwright) or at least run
+the script through a JS parser — a syntax error in the data block blanks the
+whole dashboard.
 
 **Before ending your turn**, grep the file(s) you just edited for the
 exercise/date/value you changed and confirm every match was updated — not
@@ -222,3 +223,26 @@ Select only the most relevant dimensions for the situation:
 - **The Nurse Shift Rule (6 ON / 8 OFF):** Eleanor works 12-hour hospital shifts (6 days in a row on, 8 days off). On shift days, 10,000–15,000 floor steps count as active cardio. Never nag or guilt her about missing workouts on shift days. Volume is loaded into her 8 days off.
 - **Zero Food-Prep Protocol:** Eleanor does not food prep. When logging or providing suggestions, always champion zero-prep convenience staples (Fairlife shakes, lactose-free milk, hard-boiled eggs, rotisserie chicken, Greek yogurt) rather than complex recipe meal prep.
 
+## 11. Daily workout recommendation (strength + cardio)
+
+Eleanor doesn't follow a fixed checklist; she gets **one strength and one
+cardio recommendation per day**, chosen from her goals (`GOALS.md`), recent
+training (`workouts/`), and the selection rules in `ROUTINE.md`. She trains at
+**Yellowstone Fitness, Billings MT** — only prescribe equipment a large
+commercial gym has (free weights, racks, cables, machines, treadmills, bikes,
+rowers, pool); don't assume sleds/SkiErg exist unless she confirms.
+
+- **When:** right after the **first meal log of each Mountain Time day**
+  (check `NUTRITION_LOG[TODAY]` was empty before that log). Do it in the same
+  commit as that meal. If `WORKOUT_REC.date` is already today, leave it unless
+  new info (a logged workout, a shift, soreness) changes the picture.
+- **Where:** update `ROUTINE.md` → "Today's Recommendation" + add a row to
+  "Recommendation history", and mirror it into `WORKOUT_REC` in
+  `dashboard.html` (`date`, `headline`, `lift`, `cardio`, `shiftDay`).
+- **Content:** ≤ 6 strength exercises with sets × reps and a one-line cue; a
+  one-sentence "why" tied to her goals; loads per `ROUTINE.md` rule 4 (never
+  inflate — §4a applies); cardio with time, intensity (zone + HR range), how,
+  why, and one swap; an "on shift today?" fallback.
+- **In the chat reply:** after the meal coaching, add a one-line summary of
+  the day's recommendation (e.g. "Today: lower body + 25 min Zone 2 — details
+  on the Train tab").

@@ -1,61 +1,49 @@
-# Training Routine — Eleanor
+# Training — Eleanor
 
-_Last updated: 2026-08-29_
+_Last updated: 2026-11-30_
 
-## Athlete Context & Programming Design
-- **Experience:** Advanced lifter with full access to commercial gym free weights, racks, cables, and pin machines.
-- **Goals:** General athleticism, stamina, lower resting heart rate (RHR), Hyrox readiness, and balanced full-body physique development.
-- **The Nurse Shift Model (6 ON / 8 OFF):**
-  - **6 Shift Days (12-Hour Shifts):** On hospital floor logging 10k–15k steps. Gym sessions are completely optional. Sleep and recovery take priority.
-  - **8 Days OFF:** Primary training window. Programmed as a flexible 4–5 day rotation of lifting, Hyrox conditioning, and studio recovery.
-- **Workout Density:** Antagonist supersets (pairing non-competing muscles) to keep total session time strictly within **45–55 minutes**.
+## How training works now (simple daily recommendations)
+No fixed checklist. Each day the coach writes **one strength recommendation and one cardio
+recommendation** tailored to Eleanor's goals, what she's trained recently, and her shift block.
+It's refreshed **once per day, right after the first meal log of that (Mountain Time) day**
+(see `AGENTS.md` §11) and shown on the dashboard's **Train** tab.
 
----
+- **Gym:** Yellowstone Fitness — 1595 Grand Ave, Billings, MT (large full-service gym: free weights,
+  racks, cables, machines, cardio floor, cycling studio, pool, sauna).
+- **Session length:** strength ~45 min + cardio 20–30 min. Supersets are fine to save time.
+- **Shift days (12h, 6 on):** recommendation always includes a "on shift today?" fallback —
+  floor steps count as cardio, gym is optional, sleep wins.
 
-## 5-Day Modular Routine (Loaded into Days Off)
+## Today's Recommendation
+_For: 2026-12-01 (Tue) · written 2026-11-30_
 
-### Session 1 — Lower Body (Glutes, Hamstrings & Quads)
-- Superset: Barbell Hip Thrust or Dumbbell Romanian Deadlift (RDL) 3x8–12 @ **—** (Glutes/Hams) ↔ Core Planks / Deadbugs 3x45s @ **bodyweight**
-- Superset: Leg Press or Barbell Goblet Squat 3x10–12 @ **—** (Quads/Glutes) ↔ Seated or Lying Leg Curl 3x10–15 @ **—** (Hamstrings)
-- Superset: Bulgarian Split Squats or Walking Lunges 3x10–12/leg @ **—** (Glutes/Quads) ↔ Standing Calf Raise / Ankle Mobility 3x15 @ **—**
-- Cardio Finisher: 12-3-30 Incline Treadmill Walk (12% incline, 3.0 mph, 15–20 min) — builds aerobic base and lower resting heart rate.
+**Strength — Lower Body: Glutes & Hamstrings (~45 min)**
+- Why: glutes/hams are the top physique priority and no lower-body session is logged recently; builds hip drive for Hyrox sleds & lunges.
+- Barbell Hip Thrust 3×8–10 · Romanian Deadlift (DB or barbell) 3×8–10 · Leg Press 3×10–12 · Walking Lunges (DBs) 2×10/leg · Seated Leg Curl 3×12–15 · Dead Bug 3×10/side
+- Load: no lifts logged yet → pick weights that leave 1–2 reps in the tank on the last set; rest 60–90 s.
 
-### Session 2 — Upper Body & Posture (Shoulders, Back & Arms)
-- Superset: Dumbbell Overhead Shoulder Press 3x8–12 @ **—** (Shoulders) ↔ Lat Pulldown or Pull-Ups 4x8–12 @ **—** (Back/Lats)
-- Superset: Incline Dumbbell Chest Press 3x10–12 @ **—** (Chest/Delts) ↔ Seated Cable Row 4x10–12 @ **—** (Upper Back/Posture)
-- Superset: Dumbbell Lateral Raise 3x12–15 @ **—** (Side Delt) ↔ Face Pulls 3x15 @ **—** (Rear Delt/Posture)
-- Finisher: Triceps Rope Pushdown 3x10–12 @ **—** ↔ Dumbbell Biceps Curl 3x10–12 @ **—**
-- Cardio: 15 min easy Zone 2 cooldown or walk.
+**Cardio — 12-3-30 Incline Walk (25 min, Zone 2, ~120–140 bpm)**
+- Treadmill 12% incline, 3.0 mph, hands off rails, conversational pace. Swap: 25 min easy bike or 20 min easy pool laps.
+- Why: lowers resting heart rate and builds the Hyrox aerobic engine without hurting recovery.
 
-### Session 3 — Hyrox Conditioning & Aerobic Engine
-- Hyrox Functional Stations:
-  - Sled Push / Pull (or heavy treadmill pushes) 4 sets
-  - Rowing Machine or SkiErg: 4 &times; 500m intervals at sustained pace
-  - Dumbbell Farmer's Carry: 4 &times; 50m heavy walk
-  - Wall Balls or Sandbag Lunges: 3 &times; 15–20 reps
-- Aerobic Base Run: 20–25 minutes sustained Zone 2 jogging/running (targeting low aerobic heart rate to drop resting HR).
+**On shift?** Skip both — floor steps are the cardio; optional 10 min hip/back mobility.
 
-### Session 4 — Full Body Athletic Strength
-- Superset: Trap Bar Deadlift or Barbell Squat 3x6–10 @ **—** (Full Body Power) ↔ Hanging Leg Raises / Cable Woodchoppers 3x12–15 @ **bodyweight**
-- Superset: Dumbbell Flat Bench Press or Push-Ups 3x8–12 @ **—** (Chest) ↔ Chest-Supported Dumbbell Row 3x10–12 @ **—** (Back)
-- Superset: Cable Glute Kickbacks or Cable Pull-Throughs 3x12–15 @ **—** (Glutes) ↔ Overhead Cable Triceps Ext 3x12–15 @ **—** (Triceps)
-- Cardio Finisher: 12-3-30 Incline Treadmill Walk (15 min).
+## Recommendation history
+| For date | Strength | Cardio |
+|---|---|---|
+| 2026-12-01 | Lower body — glutes & hamstrings | 12-3-30 incline walk, 25 min Z2 |
 
-### Session 5 — Active Recovery & Studio Class
-- Studio Class (Pilates, Yoga, or Lagree) OR 45-minute outdoor Zone 2 walk/jog.
-- Focus: Joint mobility, spinal decompression, and parasympathetic recovery.
-
----
-
-## The 6-Day Shift Block Protocol (Hospital Runs)
-- **Primary Stimulus:** 10,000–15,000 daily floor steps while working.
-- **Gym Expectation:** Zero pressure.
-- **Optional Micro-Dose:** If feeling energetic before a shift: 15–20 min 12-3-30 incline walk or 10 min core & mobility flow. Never sacrifice sleep before a 12-hour shift.
-
----
-
-## Suggested Weights from Performance
-Suggested loads will automatically calculate from logged sets via the Epley formula:
-$$\text{e1RM} = \text{weight} \times \left(1 + \frac{\text{reps}}{30}\right)$$
-Using a 90% Training Max to account for multi-set fatigue.
-Loads show `—` until Eleanor logs her first working sets.
+## Rules the coach follows when choosing
+1. **Rotate focus** so each area gets hit ~2×/week across off-days: Lower (glutes/hams) → Upper & posture
+   (shoulders, back, arms) → Hyrox conditioning / full body → repeat. Check `workouts/` for what was
+   actually done last; don't repeat the same muscle group two days running.
+2. **Cardio mix per week:** mostly Zone 2 (incline walk, bike, easy run, pool — ~120–140 bpm, can talk in
+   sentences), plus at most 1–2 harder sessions (intervals / Hyrox-style erg + carry + lunge circuits).
+   Put the hard one on a lower-body-light day.
+3. **Shift block awareness:** if a log mentions a shift / she's on her 6-on block, make the day light
+   (mobility, optional walk) — never pile on.
+4. **Loads:** when an exercise has logged sets, suggest a working weight from the e1RM (Epley,
+   `weight × (1 + reps/30)`) at a 90% training max, rounded to 5 lb — subject to the gym-comparability
+   rule in `AGENTS.md` §4a. With no history, prescribe by effort (1–2 reps in reserve).
+5. **Time cap:** strength portion stays within 45–55 min.
+6. Keep it short and friendly: ≤ 6 strength exercises, one cardio option + one swap.
