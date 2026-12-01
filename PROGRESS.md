@@ -25,7 +25,7 @@ _Last updated: 2026-11-30_
 
 | Date | Time | Systolic / Diastolic | Pulse | Notes |
 |------|------|----------------------|-------|-------|
-| _no readings yet_ | — | — | — | — |
+| 2026-11-30 | Afternoon | 109/68 | — | Normal range (<120/80). |
 
 ---
 
