@@ -1,6 +1,6 @@
 # Progress — Eleanor
 
-_Last updated: 2026-11-30_
+_Last updated: 2026-12-01_
 
 ## Bodyweight / Measurements (Weekly Weigh-In)
 | Date | Weight | Notes |
@@ -25,6 +25,7 @@ _Last updated: 2026-11-30_
 
 | Date | Time | Systolic / Diastolic | Pulse | Notes |
 |------|------|----------------------|-------|-------|
+| 2026-12-01 | Morning | 101/59 | — | Normal range (<120/80); on the low side of normal — fine without symptoms. |
 | 2026-11-30 | Afternoon | 109/68 | — | Normal range (<120/80). |
 
 ---

@@ -356,7 +356,7 @@
       <button class="icon-btn" onclick="refreshPage()" title="Refresh" aria-label="Refresh dashboard">↻</button>
     </div>
   </header>
-  <span class="sync-note">Synced with GOALS.md / ROUTINE.md / NUTRITION.md / PROGRESS.md &middot; last updated 2026-11-30</span>
+  <span class="sync-note">Synced with GOALS.md / ROUTINE.md / NUTRITION.md / PROGRESS.md &middot; last updated 2026-12-01</span>
 
   <!-- ===================================================== -->
   <!-- TAB: TODAY                                             -->
@@ -856,7 +856,7 @@
     ]
   };
   var DAY_STATUS = { '2026-11-21': 'partial' };
-  var TODAY = '2026-11-30';
+  var TODAY = '2026-12-01';
 
   var WEIGH_INS = [
     { date: '2026-11-21', weight: 140.1, notes: '−4.9 lb from baseline · new low · steady fat loss' },
@@ -866,6 +866,7 @@
 
   // Blood pressure readings (mmHg), newest first. pulse: null when not given.
   var BP_LOG = [
+    { date: '2026-12-01', time: 'Morning', sys: 101, dia: 59, pulse: null, notes: 'Normal range · low side of normal' },
     { date: '2026-11-30', time: 'Afternoon', sys: 109, dia: 68, pulse: null, notes: 'Normal range' }
   ];
 
@@ -1224,7 +1225,7 @@
     if (!dates.length) return;
     var t0 = parseD(dates[0]).getTime(), t1 = parseD(dates[dates.length - 1]).getTime();
     var DAY = 864e5;
-    if (t1 - t0 < DAY * 6) { var mid = (t0 + t1) / 2; t0 = mid - DAY * 7; t1 = mid + DAY * 7; }
+    if (t1 - t0 < DAY * 6) { t0 -= DAY; t1 += DAY; }
     function X(ds) { return m.l + (parseD(ds).getTime() - t0) / (t1 - t0) * iw; }
 
     var all = [];
@@ -1241,9 +1242,14 @@
       var tx = sv('text', { x: m.l - 8, y: Y(tv) + 4, 'text-anchor': 'end', 'font-size': 11, fill: faint }); tx.textContent = tv; svg.appendChild(tx);
     });
     // x labels: first, last (and middle if room)
-    var xl = dates.length > 2 && iw > 300 ? [dates[0], dates[Math.floor(dates.length / 2)], dates[dates.length - 1]] : (dates.length > 1 ? [dates[0], dates[dates.length - 1]] : [dates[0]]);
-    xl.forEach(function (d) {
-      var tx = sv('text', { x: X(d), y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: faint }); tx.textContent = shortDate(d); svg.appendChild(tx);
+    // x labels: newest first, skipping any that would collide with one already placed
+    var placed = [];
+    dates.slice().reverse().forEach(function (d, i) {
+      var x = X(d);
+      if (i > 0 && d !== dates[0] && placed.length >= 3) return;
+      if (placed.some(function (px) { return Math.abs(px - x) < 54; })) return;
+      placed.push(x);
+      var tx = sv('text', { x: x, y: H - 6, 'text-anchor': 'middle', 'font-size': 11, fill: faint }); tx.textContent = shortDate(d); svg.appendChild(tx);
     });
     (cfg.refs || []).forEach(function (r) {
       svg.appendChild(sv('line', { x1: m.l, x2: W - m.r, y1: Y(r.v), y2: Y(r.v), stroke: soft, 'stroke-width': 1.5, 'stroke-dasharray': '5 4', opacity: 0.7 }));
