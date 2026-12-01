@@ -1,6 +1,6 @@
 # Progress — Eleanor
 
-_Last updated: 2026-11-21_
+_Last updated: 2026-11-30_
 
 ## Bodyweight / Measurements (Weekly Weigh-In)
 | Date | Weight | Notes |
@@ -17,6 +17,15 @@ _Last updated: 2026-11-21_
 | Date | Avg Resting HR | 7-Day Trend | Notes |
 |------|----------------|-------------|-------|
 | 2026-08-29 | _[e.g. 62 bpm]_ | Baseline | Initial Apple Watch baseline |
+
+---
+
+## Blood Pressure Log
+*Log each reading as it's taken. Newest first. Include pulse if available and the context (seated/rested, post-shift, post-workout, etc.). Reference: normal is <120/80 mmHg.*
+
+| Date | Time | Systolic / Diastolic | Pulse | Notes |
+|------|------|----------------------|-------|-------|
+| _no readings yet_ | — | — | — | — |
 
 ---
 

@@ -115,6 +115,10 @@ This exists because `ROUTINE.md`'s suggested weights are numbers the user
 actually loads onto a machine at the gym next session — an unverified inflated
 number is a real injury/frustration risk, not just a data-quality nit.
 
+### 4b. Blood pressure entries
+
+Log in `PROGRESS.md` → "Blood Pressure Log" (newest first; replace the `_no readings yet_` placeholder row on the first entry). Columns: date (Mountain Time, §2), time if given, `systolic/diastolic` in mmHg, pulse if given, and context notes. Never fill in a missing value (pulse, time) — leave `—`. Mirror every new row into the dashboard's Blood Pressure card (§5). Don't diagnose; if a reading is ≥130/80 or ≥180/120, say so plainly and suggest following up with a clinician (urgent care/ER for ≥180/120 with symptoms).
+
 ## 5. Every markdown edit requires a *complete* dashboard sync
 
 `dashboard.html` mirrors `GOALS.md` / `ROUTINE.md` / `NUTRITION.md` /
@@ -140,6 +144,7 @@ touches any source file, update **all** of the following in `dashboard.html`:
       counts (count real `## ` session headings in `workouts/*.md`,
       excluding the format-template header and untracked/vacation
       placeholders; count `NUTRITION_LOG` array items for meals)
+- [ ] Blood Pressure card — one table row per `PROGRESS.md` reading (remove the placeholder row on first entry)
 - [ ] Header `sync-note` "last updated" date
 
 **Before ending your turn**, grep the file(s) you just edited for the
