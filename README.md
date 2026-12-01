@@ -13,7 +13,7 @@ Personal training log and coaching notes for Eleanor. Training mix: weightliftin
 - `PROGRESS.md` — bodyweight, measurements, and lift/run PRs over time
 - `workouts/` — one log file per month, individual workout entries go here
 - `meals/` — one log file per month, meals logged from a chat description or photo
-- `dashboard.html` — mobile-first dashboard served live on [GitHub Pages](https://matthewveit2000.github.io/eleanors-fitness-coach/dashboard.html) with three tabs: **Today** (calorie/protein rings, macros, meals), **Train** (today's strength + cardio recommendation and the workout log) and **Progress** (blood pressure, weight and calorie charts). All data sits in one JS data block at the top of the script; it must be updated **every single time** any source file changes, including every individual meal or workout log entry
+- `dashboard.html` — mobile-first dashboard served live on [GitHub Pages](https://matthewveit2000.github.io/eleanors-fitness-coach/dashboard.html) with three tabs: **Today** (calorie/protein rings, macros, meals), **Train** (4-day cycle: 20-min strength + 60-min Zone 2 recommendation, and the workout log) and **Progress** (morning/afternoon blood pressure log, MAP trend, weight and calorie charts). All data sits in one JS data block at the top of the script; it must be updated **every single time** any source file changes, including every individual meal or workout log entry
 
 ## Workflow
 

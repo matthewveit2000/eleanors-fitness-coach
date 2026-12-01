@@ -1,13 +1,13 @@
 # Goals — Eleanor
 
-_Last updated: 2026-11-30_
+_Last updated: 2026-12-01_
 
 ## Profile
 - **Age:** 25
 - **Height:** 5'6"
 - **Weight:** 140.1 lb (down from 145.0 lb baseline recorded 8/29, -4.9 lb total)
 - **Weight Trend:** Decreasing (controlled deficit)
-- **Profession & Shift Schedule:** Registered Nurse — working **12-hour shifts: 6 days in a row ON, followed by 8 days OFF** (14-day rotational cycle).
+- **Profession & Shift Schedule:** Registered Nurse — working **3 × 12-hour shifts per week** (no gym on shift days) and **4 gym days per week** (updated 2026-12-01; previously described as 6 on / 8 off).
 - **Training Experience:** Advanced lifter
 - **Wearables:** Apple Watch
 - **Gym:** Yellowstone Fitness, Billings, MT
@@ -21,9 +21,9 @@ _Last updated: 2026-11-30_
 - **Lower Resting Heart Rate (RHR):** Building cardiovascular efficiency and parasympathetic recovery through consistent aerobic base work (Zone 2 running/walking, classes) tracked via Apple Watch.
 
 ## Lifestyle & Schedule Constraints (The Nurse Reality)
-1. **The 6-ON / 8-OFF Cycle:**
-   - **6 Shift Days (12h hospital shifts):** Already logging 10,000–15,000+ steps on her feet. Gym sessions during this block are strictly low-pressure/optional (e.g. 15–20 min mobility, gentle 12-3-30 walk, or pure rest/sleep).
-   - **8 Days OFF:** High-energy, flexible window. The primary training volume (3–5 strength and Hyrox sessions, studio classes) is loaded here where recovery and sleep are abundant.
+1. **3 Shift Days / 4 Gym Days per week:**
+   - **3 Shift Days (12h hospital shifts):** No gym. Already logging 10,000–15,000+ steps on her feet — that counts as cardio. Rest and sleep.
+   - **4 Gym Days:** 20 minutes of strength (4-day cycle that hits every muscle group) followed by 60 minutes of Zone 2 cardio — see `ROUTINE.md`.
 2. **Zero Food Prep Rule:**
    - No batch cooking or tupperware meal prep. Nutrition strategy relies 100% on **low-friction, zero-prep staples** (Fairlife shakes, lactose-free milk, eggs, rotisserie chicken, Greek yogurt, healthy grab-and-go deli/takeout).
 

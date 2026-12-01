@@ -117,7 +117,12 @@ number is a real injury/frustration risk, not just a data-quality nit.
 
 ### 4b. Blood pressure entries
 
-Log in `PROGRESS.md` → "Blood Pressure Log" (newest first; replace the `_no readings yet_` placeholder row on the first entry). Columns: date (Mountain Time, §2), time if given, `systolic/diastolic` in mmHg, pulse if given, and context notes. Never fill in a missing value (pulse, time) — leave `—`. Mirror every new reading into the dashboard's `BP_LOG` array (newest first, `pulse: null` when not given) — the Progress tab's chart, table and tile all render from it (§5). Don't diagnose; if a reading is ≥130/80 or ≥180/120, say so plainly and suggest following up with a clinician (urgent care/ER for ≥180/120 with symptoms).
+Log in `PROGRESS.md` → "Blood Pressure Log" (newest first). Columns: date (Mountain Time, §2), time = **Morning** or **Afternoon**, `systolic/diastolic` (mmHg), MAP, pulse if given, and context notes.
+- **Morning vs Afternoon:** use what she says ("this morning", "after work"). If she doesn't say, use the Mountain Time clock when the message arrives (before 12:00 → Morning, otherwise Afternoon) and state that assumption in the reply. Evening readings count as Afternoon.
+- **MAP** = (systolic + 2 × diastolic) / 3, rounded to the nearest whole number. Typical healthy range is ~70–100 mmHg.
+- Never fill in a missing value (pulse) — leave `—`.
+- Mirror every reading into the dashboard's `BP_LOG` array (newest first, `time: 'Morning'|'Afternoon'`, `pulse: null` when not given). The Progress tab computes MAP itself and renders the morning/afternoon log and the MAP trend chart from it (§5).
+- Don't diagnose; if a reading is ≥130/80 or ≥180/120, say so plainly and suggest following up with a clinician (urgent care/ER for ≥180/120 with symptoms). If MAP is under 65, or she mentions dizziness/fainting with a low reading, suggest checking in with a clinician.
 
 ## 5. Every markdown edit requires a *complete* dashboard sync
 
@@ -220,29 +225,33 @@ Select only the most relevant dimensions for the situation:
 ### 10c. Eleanor's Specific Coaching Persona & Nurse Shift Protocol
 - **Tone:** Encouraging & Grounded. Supportive, positive, recognizing real-world fatigue, zero hollow cheerleading.
 - **Feedback Length:** **Punchy 1–2 sentences** (e.g. *"Breakfast logged: 380 kcal, 36g protein. You have 1,620 kcal and 94g protein left for your day!"*).
-- **The Nurse Shift Rule (6 ON / 8 OFF):** Eleanor works 12-hour hospital shifts (6 days in a row on, 8 days off). On shift days, 10,000–15,000 floor steps count as active cardio. Never nag or guilt her about missing workouts on shift days. Volume is loaded into her 8 days off.
+- **The Nurse Shift Rule (3 shifts / 4 gym days per week):** Eleanor works three 12-hour hospital shifts a week and trains on the other 4 days (20-min strength + 60-min Zone 2, `ROUTINE.md`). On shift days, 10,000–15,000 floor steps count as active cardio. Never nag or guilt her about not training on shift days.
 - **Zero Food-Prep Protocol:** Eleanor does not food prep. When logging or providing suggestions, always champion zero-prep convenience staples (Fairlife shakes, lactose-free milk, hard-boiled eggs, rotisserie chicken, Greek yogurt) rather than complex recipe meal prep.
 
-## 11. Daily workout recommendation (strength + cardio)
+## 11. Daily workout recommendation (20-min strength + 60-min Zone 2)
 
-Eleanor doesn't follow a fixed checklist; she gets **one strength and one
-cardio recommendation per day**, chosen from her goals (`GOALS.md`), recent
-training (`workouts/`), and the selection rules in `ROUTINE.md`. She trains at
-**Yellowstone Fitness, Billings MT** — only prescribe equipment a large
-commercial gym has (free weights, racks, cables, machines, treadmills, bikes,
-rowers, pool); don't assume sleds/SkiErg exist unless she confirms.
+Eleanor works three 12-hour shifts a week and trains the other 4 days. Each
+gym day = **20 minutes of strength** (the next day of the 4-day cycle in
+`ROUTINE.md`, which hits every muscle group across the 4 days) **then 60
+minutes of Zone 2**. She trains at **Yellowstone Fitness, Billings MT** — only
+prescribe equipment a large commercial gym has (free weights, racks, cables,
+machines, treadmills, stair stepper, bikes, rowers, ellipticals, pool); don't
+assume sleds/SkiErg exist unless she confirms.
 
 - **When:** right after the **first meal log of each Mountain Time day**
   (check `NUTRITION_LOG[TODAY]` was empty before that log). Do it in the same
   commit as that meal. If `WORKOUT_REC.date` is already today, leave it unless
   new info (a logged workout, a shift, soreness) changes the picture.
-- **Where:** update `ROUTINE.md` → "Today's Recommendation" + add a row to
+- **Which day:** follow `ROUTINE.md` → "Rules the coach follows" (next cycle
+  day after the last *logged* one; shift days don't advance the cycle).
+- **Where:** update `ROUTINE.md` → "Today's Recommendation" + a row in
   "Recommendation history", and mirror it into `WORKOUT_REC` in
-  `dashboard.html` (`date`, `headline`, `lift`, `cardio`, `shiftDay`).
-- **Content:** ≤ 6 strength exercises with sets × reps and a one-line cue; a
-  one-sentence "why" tied to her goals; loads per `ROUTINE.md` rule 4 (never
-  inflate — §4a applies); cardio with time, intensity (zone + HR range), how,
-  why, and one swap; an "on shift today?" fallback.
+  `dashboard.html` (`date`, `cycleDay`, `headline`, `lift`, `cardio`,
+  `shiftDay`). If the cycle itself changes, update `CYCLE` too.
+- **Content:** exactly 2 supersets × 3 rounds (20 min cap) with reps and a
+  one-line cue each; a one-sentence "why"; loads per `ROUTINE.md` rule 5 (never
+  inflate — §4a applies); Zone 2 = 60 min with machine mix, HR range, and one
+  swap — vary machines from the previous session; an "on shift today?" line.
 - **In the chat reply:** after the meal coaching, add a one-line summary of
-  the day's recommendation (e.g. "Today: lower body + 25 min Zone 2 — details
-  on the Train tab").
+  the day's recommendation (e.g. "Today: Day 2 Upper A + 60 min Zone 2 —
+  details on the Train tab").

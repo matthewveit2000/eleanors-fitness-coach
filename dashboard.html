@@ -259,6 +259,12 @@
     .rec-hero .rh-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .rec-hero .rh-chip { background: rgba(255,255,255,0.18); padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; }
 
+    .cycle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
+    .cyc { background: rgba(255,255,255,0.14); border-radius: 12px; padding: 7px 4px; text-align: center; font-size: 0.7rem; font-weight: 600; line-height: 1.25; opacity: 0.75; }
+    .cyc b { display: block; font-size: 0.95rem; }
+    .cyc.now { background: #fff; color: #3b2a9a; opacity: 1; }
+    .ss-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-faint); margin: 12px 0 2px; }
+    .ss-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 12px; }
     .why { font-size: 0.86rem; color: var(--ink-soft); padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-sm); margin-bottom: 12px; }
     .why strong { color: var(--ink); }
     .ex { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: start; padding: 11px 0; border-bottom: 1px solid var(--border); }
@@ -325,6 +331,18 @@
     table.t th { text-align: left; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); padding: 6px 6px; border-bottom: 1px solid var(--border); }
     table.t td { padding: 9px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
     table.t tr:last-child td { border-bottom: 0; }
+    .bp-row { display: grid; grid-template-columns: 64px 1fr 1fr; gap: 8px; align-items: stretch; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .bp-row:last-child { border-bottom: 0; }
+    .bp-row.head { padding-top: 0; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-faint); }
+    .bp-date { font-weight: 700; font-size: 0.88rem; line-height: 1.2; align-self: center; }
+    .bp-date small { display: block; font-weight: 500; color: var(--ink-faint); font-size: 0.72rem; }
+    .bp-slot { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+    .bp-slot.empty { background: none; border: 1px dashed var(--border); color: var(--ink-faint); font-size: 0.8rem; display: flex; align-items: center; justify-content: center; }
+    .bp-read { font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+    .bp-meta { font-size: 0.74rem; color: var(--ink-soft); }
+    .bp-meta .ok { color: var(--good-ink); font-weight: 600; }
+    .bp-meta .warn { color: var(--warning-ink); font-weight: 600; }
+    .bp-meta .crit { color: var(--critical); font-weight: 600; }
     details.tbl { margin-top: 10px; }
     details.tbl summary { cursor: pointer; font-size: 0.8rem; color: var(--accent); font-weight: 600; list-style: none; }
     details.tbl summary::-webkit-details-marker { display: none; }
@@ -432,6 +450,7 @@
         <span class="rh-chip" id="rec-gym">📍</span>
         <span class="rh-chip" id="rec-time">⏱</span>
       </div>
+      <div class="cycle" id="cycle-strip" aria-label="4-day strength cycle"></div>
     </div>
 
     <div class="card">
@@ -508,23 +527,26 @@
 
     <div class="card" id="bp-card">
       <div class="card-head">
-        <h3 class="card-title">🩺 Blood pressure over time</h3>
+        <h3 class="card-title">🩺 Blood pressure</h3>
         <span class="chip" id="bp-status-chip"></span>
       </div>
-      <div class="legend">
-        <span><i class="lkey" style="border-color:var(--series-1)"></i>Systolic (top)</span>
-        <span><i class="lkey" style="border-color:var(--series-2)"></i>Diastolic (bottom)</span>
-        <span><i class="lkey dash" style="border-color:var(--ink-faint)"></i>Normal limits 120 / 80</span>
+      <div class="bp-row head"><span>Date</span><span>☀️ Morning</span><span>🌇 Afternoon</span></div>
+      <div id="bp-log"></div>
+      <div class="chart-note">Tell your coach the reading and whether it was morning or afternoon. Normal is under 120/80.</div>
+    </div>
+
+    <div class="card" id="map-card">
+      <div class="card-head">
+        <h3 class="card-title">📉 MAP trend</h3>
+        <span class="chip">Mean arterial pressure</span>
       </div>
-      <div class="chart" id="bp-chart"></div>
-      <div class="chart-note" id="bp-note"></div>
-      <details class="tbl" open>
-        <summary>All readings</summary>
-        <table class="t">
-          <thead><tr><th>Date</th><th>Reading</th><th>Pulse</th><th>Notes</th></tr></thead>
-          <tbody id="bp-table"></tbody>
-        </table>
-      </details>
+      <div class="legend">
+        <span><i class="lkey" style="border-color:var(--series-1)"></i>Morning</span>
+        <span><i class="lkey" style="border-color:var(--series-2)"></i>Afternoon</span>
+        <span><i class="lkey dash" style="border-color:var(--ink-faint)"></i>Typical range 70–100</span>
+      </div>
+      <div class="chart" id="map-chart"></div>
+      <div class="chart-note" id="map-note"></div>
     </div>
 
     <div class="card">
@@ -580,7 +602,7 @@
     </div>
     <dl class="kv">
       <dt>About</dt><dd>25 &middot; 5'6&quot; &middot; Registered Nurse</dd>
-      <dt>Shifts</dt><dd>12h shifts &middot; 6 on / 8 off</dd>
+      <dt>Week</dt><dd>3 &times; 12h shifts &middot; 4 gym days (20 min strength + 60 min Zone 2)</dd>
       <dt>Gym</dt><dd>Yellowstone Fitness, Billings MT</dd>
       <dt>Goals</dt><dd>Athleticism &amp; stamina, Hyrox prep, full-body physique (glutes &amp; hams first)</dd>
       <dt>Non-scale goal</dt><dd>Lower resting heart rate (Apple Watch)</dd>
@@ -870,37 +892,48 @@
     { date: '2026-11-30', time: 'Afternoon', sys: 109, dia: 68, pulse: null, notes: 'Normal range' }
   ];
 
+  // 4-day strength cycle (20 min each) — mirrors ROUTINE.md
+  var CYCLE = [
+    { day: 1, name: 'Lower A', focus: 'Glutes & hams' },
+    { day: 2, name: 'Upper A', focus: 'Chest, back, arms' },
+    { day: 3, name: 'Lower B', focus: 'Hams, quads, core' },
+    { day: 4, name: 'Upper B', focus: 'Shoulders, back, triceps' }
+  ];
+
   // Today's workout recommendation — refreshed daily after the first meal log (AGENTS.md §11)
   var WORKOUT_REC = {
     date: '2026-12-01',
-    headline: 'Lower-body strength + easy Zone 2',
+    cycleDay: 1,
+    headline: 'Lower A + 60 min Zone 2',
     gym: 'Yellowstone Fitness · Billings',
-    totalTime: '~70 min total',
+    totalTime: '~80 min total',
     lift: {
-      title: 'Lower Body — Glutes & Hamstrings',
-      duration: '~45 min',
-      why: '<strong>Why today:</strong> glutes and hamstrings are your top physique priority, and no lower-body session is logged recently. Hip thrusts and RDLs also build the hip drive that sled pushes and lunges need for Hyrox.',
-      exercises: [
-        { name: 'Barbell Hip Thrust', sets: '3 × 8–10', cue: 'Pause 1 sec at the top, chin tucked.' },
-        { name: 'Romanian Deadlift (DB or barbell)', sets: '3 × 8–10', cue: 'Push hips back until you feel the hamstrings; flat back.' },
-        { name: 'Leg Press', sets: '3 × 10–12', cue: 'Feet high and wide on the platform to bias glutes.' },
-        { name: 'Walking Lunges (DBs)', sets: '2 × 10 / leg', cue: 'Long steps — direct Hyrox carryover.' },
-        { name: 'Seated Leg Curl', sets: '3 × 12–15', cue: 'Slow 3-second lowering.' },
-        { name: 'Dead Bug', sets: '3 × 10 / side', cue: 'Low back stays pressed to the floor.' }
+      title: 'Lower A — Glutes & Hamstrings',
+      duration: '20 min',
+      why: '<strong>Why:</strong> two quick supersets hit your top-priority glutes and hamstrings, then get you to Zone 2 — the main event for a lower resting heart rate and Hyrox stamina.',
+      supersets: [
+        { label: 'Superset 1 · 3 rounds', items: [
+          { name: 'Barbell Hip Thrust', reps: '8–10', cue: 'Pause 1 sec at the top, chin tucked.' },
+          { name: 'Seated Leg Curl', reps: '10–12', cue: 'Slow 3-second lowering.' }
+        ] },
+        { label: 'Superset 2 · 3 rounds', items: [
+          { name: 'Leg Press', reps: '10–12', cue: 'Feet high and wide to bias glutes.' },
+          { name: 'Dead Bug', reps: '10 / side', cue: 'Low back stays pressed to the floor.' }
+        ] }
       ],
-      load: 'No lifts logged yet, so no target weights. Pick a weight that leaves 1–2 reps in the tank on the last set and rest 60–90 s. Tell me what you used and I\'ll set exact numbers next time.'
+      load: 'Go straight from A to B, rest ~60 s, repeat. No lifts logged yet — pick weights that leave 1–2 reps in the tank on round 3, and tell me what you used so I can set exact numbers.'
     },
     cardio: {
-      title: '12-3-30 Incline Walk (after lifting)',
-      duration: '25 min',
-      time: '25 min',
+      title: 'Incline walk + bike',
+      duration: '60 min',
+      time: '60 min',
       zone: 'Zone 2',
       hr: '120–140',
-      how: 'Treadmill at 12% incline, 3.0 mph. Hands off the rails. You should be able to talk in full sentences the whole time.',
-      why: '<strong>Why:</strong> easy aerobic work is the fastest way to lower your resting heart rate and build your Hyrox engine — and at this effort it won\'t cut into recovery.',
-      alt: 'Swap option: 25 min easy on a bike, or 20 min of relaxed laps in the pool.'
+      how: '30 min incline walk (10%, ~3.0 mph, hands off the rails), then 30 min on a bike. Easy enough to talk in full sentences the whole time.',
+      why: '<strong>Why:</strong> an hour of easy aerobic work is the biggest lever for a lower resting heart rate and a bigger Hyrox engine — and it won\'t cut into recovery.',
+      alt: 'Swap option: stair stepper, rower, elliptical or easy pool laps — mixing two machines is fine.'
     },
-    shiftDay: 'Skip both — your 10k+ floor steps are today\'s cardio. Optional: 10 min of hip and back mobility before bed. Sleep comes first.'
+    shiftDay: 'No gym today — your 10k+ floor steps are the cardio. Day 1 waits for your next gym day.'
   };
 
   // =====================================================================
@@ -931,6 +964,8 @@
     (NUTRITION_LOG[date] || []).forEach(function (m) { for (var k in t) t[k] += m[k] || 0; });
     return t;
   }
+
+  function mapOf(b) { return Math.round((b.sys + 2 * b.dia) / 3); }
 
   // AHA blood-pressure categories
   function bpCategory(sys, dia) {
@@ -1086,13 +1121,24 @@
     document.getElementById('lift-why').innerHTML = R.lift.why;
     document.getElementById('lift-load').textContent = R.lift.load;
     var ll = document.getElementById('lift-list'); ll.innerHTML = '';
-    R.lift.exercises.forEach(function (x, i) {
-      var row = el('div', { 'class': 'ex' });
-      row.appendChild(el('div', { 'class': 'ex-n' }, String(i + 1)));
-      var mid = el('div'); mid.appendChild(el('div', { 'class': 'ex-name' }, x.name)); mid.appendChild(el('div', { 'class': 'ex-cue' }, x.cue));
-      row.appendChild(mid);
-      row.appendChild(el('div', { 'class': 'ex-sets num' }, x.sets));
-      ll.appendChild(row);
+    R.lift.supersets.forEach(function (g, gi) {
+      ll.appendChild(el('div', { 'class': 'ss-head' }, g.label));
+      var box = el('div', { 'class': 'ss-box' });
+      g.items.forEach(function (x, i) {
+        var row = el('div', { 'class': 'ex' });
+        row.appendChild(el('div', { 'class': 'ex-n' }, (gi + 1) + 'ABCD'.charAt(i)));
+        var mid = el('div'); mid.appendChild(el('div', { 'class': 'ex-name' }, x.name)); mid.appendChild(el('div', { 'class': 'ex-cue' }, x.cue));
+        row.appendChild(mid);
+        row.appendChild(el('div', { 'class': 'ex-sets num' }, x.reps));
+        box.appendChild(row);
+      });
+      ll.appendChild(box);
+    });
+    var cs = document.getElementById('cycle-strip'); cs.innerHTML = '';
+    CYCLE.forEach(function (c) {
+      var d = el('div', { 'class': 'cyc' + (c.day === R.cycleDay ? ' now' : ''), title: c.focus });
+      d.appendChild(el('b', null, 'Day ' + c.day)); d.appendChild(document.createTextNode(c.name));
+      cs.appendChild(d);
     });
     document.getElementById('cardio-title').textContent = R.cardio.title;
     document.getElementById('cardio-duration').textContent = R.cardio.duration;
@@ -1105,7 +1151,7 @@
     document.getElementById('rec-shift').textContent = R.shiftDay;
 
     document.getElementById('teaser-title').textContent = (forToday ? 'Today: ' : 'Up next: ') + R.headline;
-    document.getElementById('teaser-sub').textContent = R.lift.title + ' · ' + R.cardio.duration + ' ' + R.cardio.zone;
+    document.getElementById('teaser-sub').textContent = '20-min strength, then ' + R.cardio.duration + ' ' + R.cardio.zone + ' · ' + R.cardio.title;
   }
 
   // =====================================================================
@@ -1121,7 +1167,7 @@
     if (bp) {
       var cat = bpCategory(bp.sys, bp.dia);
       document.getElementById('tile-bp').textContent = bp.sys + '/' + bp.dia;
-      document.getElementById('tile-bp-sub').textContent = cat.icon + ' ' + cat.label + ' · ' + shortDate(bp.date);
+      document.getElementById('tile-bp-sub').textContent = cat.icon + ' ' + cat.label + ' · MAP ' + mapOf(bp) + ' · ' + shortDate(bp.date) + ' ' + (bp.time === 'Morning' ? 'AM' : 'PM');
     } else {
       document.getElementById('tile-bp').textContent = '—';
       document.getElementById('tile-bp-sub').textContent = 'No readings yet';
@@ -1139,28 +1185,35 @@
   }
 
   function renderTables() {
-    var bt = document.getElementById('bp-table'); bt.innerHTML = '';
-    if (!BP_LOG.length) {
-      var tr0 = el('tr'); var td0 = el('td', { colspan: '4', 'class': 'muted' }, 'No readings yet — normal is under 120/80.'); tr0.appendChild(td0); bt.appendChild(tr0);
+    var log = document.getElementById('bp-log'); log.innerHTML = '';
+    var byDate = {};
+    BP_LOG.forEach(function (b) { (byDate[b.date] = byDate[b.date] || {})[b.time === 'Morning' ? 'am' : 'pm'] = b; });
+    var bdates = Object.keys(byDate).sort().reverse();
+    if (!bdates.length) log.appendChild(el('div', { 'class': 'empty' }, 'No readings yet.'));
+    function slot(b) {
+      if (!b) return el('div', { 'class': 'bp-slot empty' }, '—');
+      var c = bpCategory(b.sys, b.dia);
+      var d = el('div', { 'class': 'bp-slot', title: b.notes || '' });
+      d.appendChild(el('div', { 'class': 'bp-read num' }, b.sys + '/' + b.dia));
+      var meta = el('div', { 'class': 'bp-meta num' }, 'MAP ' + mapOf(b) + (b.pulse ? ' · ' + b.pulse + ' bpm' : '') + ' · ');
+      meta.appendChild(el('span', { 'class': c.cls === 'good' ? 'ok' : (c.cls === 'warning' ? 'warn' : 'crit') }, c.icon + ' ' + c.label));
+      d.appendChild(meta);
+      return d;
     }
-    BP_LOG.forEach(function (b) {
-      var cat = bpCategory(b.sys, b.dia);
-      var tr = el('tr');
-      var tdD = el('td', null, shortDate(b.date)); tdD.appendChild(el('div', { 'class': 'faint', style: 'font-size:0.74rem' }, b.time || ''));
-      var tdR = el('td'); tdR.appendChild(el('strong', { 'class': 'num' }, b.sys + '/' + b.dia));
-      tdR.appendChild(el('div', null, '')).appendChild(el('span', { 'class': 'chip ' + cat.cls, style: 'margin-top:4px' }, cat.icon + ' ' + cat.label));
-      tr.appendChild(tdD); tr.appendChild(tdR);
-      tr.appendChild(el('td', { 'class': 'num' }, b.pulse ? b.pulse + ' bpm' : '—'));
-      tr.appendChild(el('td', { 'class': 'muted' }, b.notes || ''));
-      bt.appendChild(tr);
+    bdates.forEach(function (dt) {
+      var row = el('div', { 'class': 'bp-row' });
+      var dd = el('div', { 'class': 'bp-date' }, shortDate(dt)); dd.appendChild(el('small', null, DAYS[parseD(dt).getDay()]));
+      row.appendChild(dd); row.appendChild(slot(byDate[dt].am)); row.appendChild(slot(byDate[dt].pm));
+      log.appendChild(row);
     });
     var latest = BP_LOG[0];
     var chip = document.getElementById('bp-status-chip');
-    if (latest) { var c = bpCategory(latest.sys, latest.dia); chip.className = 'chip ' + c.cls; chip.textContent = c.icon + ' ' + c.label; }
+    if (latest) { var c = bpCategory(latest.sys, latest.dia); chip.className = 'chip ' + c.cls; chip.textContent = c.icon + ' Latest: ' + c.label; }
     else { chip.className = 'chip'; chip.textContent = 'No readings'; }
-    document.getElementById('bp-note').textContent = BP_LOG.length < 2
-      ? 'Your trend line appears after the second reading. Try to measure at a similar time of day, seated and rested.'
-      : BP_LOG.length + ' readings · hover or tap the chart for values.';
+    var nAm = BP_LOG.filter(function (b) { return b.time === 'Morning'; }).length, nPm = BP_LOG.length - nAm;
+    document.getElementById('map-note').textContent = 'MAP = (systolic + 2 × diastolic) ÷ 3. ' + ((nAm < 2 || nPm < 2)
+      ? 'Each line appears once it has two readings (' + nAm + ' morning, ' + nPm + ' afternoon so far).'
+      : 'Hover or tap the chart for values.');
 
     var wt = document.getElementById('weight-table'); wt.innerHTML = '';
     WEIGH_INS.forEach(function (w) {
@@ -1295,27 +1348,23 @@
     hit.addEventListener('pointerleave', leave);
   }
 
-  function renderBpChart() {
-    var wrap = document.getElementById('bp-chart');
+  function renderMapChart() {
+    var wrap = document.getElementById('map-chart');
     if (!BP_LOG.length) { wrap.innerHTML = ''; wrap.appendChild(el('div', { 'class': 'empty' }, 'No readings yet.')); return; }
+    function pts(t) { return BP_LOG.filter(function (b) { return b.time === t; }).map(function (b) { return { date: b.date, v: mapOf(b) }; }); }
+    var series = [];
+    var am = pts('Morning'), pm = pts('Afternoon');
+    if (am.length) series.push({ key: 'am', color: '--series-1', values: am, endLabel: function (v) { return 'AM ' + v; } });
+    if (pm.length) series.push({ key: 'pm', color: '--series-2', values: pm, endLabel: function (v) { return 'PM ' + v; } });
     lineChart(wrap, {
-      aria: 'Blood pressure over time, systolic and diastolic in mmHg',
-      height: 230, pad: 8, rightPad: 58,
-      refs: [{ v: 120, label: '120' }, { v: 80, label: '80' }],
-      series: [
-        { key: 'sys', color: '--series-1', values: BP_LOG.map(function (b) { return { date: b.date, v: b.sys }; }), endLabel: function (v) { return v; } },
-        { key: 'dia', color: '--series-2', values: BP_LOG.map(function (b) { return { date: b.date, v: b.dia }; }), endLabel: function (v) { return v; } }
-      ],
+      aria: 'Mean arterial pressure over time, morning and afternoon readings, in mmHg',
+      height: 220, pad: 5, rightPad: 58,
+      refs: [{ v: 100, label: '100' }, { v: 70, label: '70' }],
+      series: series,
       tipRows: function (d) {
-        var rows = [];
-        BP_LOG.filter(function (b) { return b.date === d; }).forEach(function (b) {
-          var c = bpCategory(b.sys, b.dia);
-          rows.push({ label: 'Systolic', value: b.sys, color: cssVar('--series-1') });
-          rows.push({ label: 'Diastolic', value: b.dia, color: cssVar('--series-2') });
-          if (b.pulse) rows.push({ label: 'Pulse', value: b.pulse + ' bpm' });
-          rows.push({ label: (b.time ? b.time + ' · ' : '') + c.label, value: c.icon });
+        return BP_LOG.filter(function (b) { return b.date === d; }).sort(function (a, b) { return a.time === 'Morning' ? -1 : 1; }).map(function (b) {
+          return { label: (b.time === 'Morning' ? 'Morning' : 'Afternoon') + ' · ' + b.sys + '/' + b.dia, value: 'MAP ' + mapOf(b), color: cssVar(b.time === 'Morning' ? '--series-1' : '--series-2') };
         });
-        return rows;
       }
     });
   }
@@ -1391,7 +1440,7 @@
 
   function renderCharts() {
     if (activeTab !== 'progress') return;
-    renderBpChart(); renderWeightChart(); renderCalChart();
+    renderMapChart(); renderWeightChart(); renderCalChart();
   }
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(renderCharts, 150); });
   if (window.matchMedia) {

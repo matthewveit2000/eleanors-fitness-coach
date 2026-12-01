@@ -21,10 +21,14 @@ _Last updated: 2026-12-01_
 ---
 
 ## Blood Pressure Log
-*Log each reading as it's taken. Newest first. Include pulse if available and the context (seated/rested, post-shift, post-workout, etc.). Reference: normal is <120/80 mmHg.*
+*Morning and afternoon readings, newest first. MAP (mean arterial pressure) = (systolic + 2 × diastolic) / 3; typical healthy range ~70–100 mmHg. Reference: normal BP is <120/80 mmHg.*
 
-| Date | Time | Systolic / Diastolic | Pulse | Notes |
-|------|------|----------------------|-------|-------|
+| Date | Time | Systolic / Diastolic | MAP | Pulse | Notes |
+|------|------|----------------------|-----|-------|-------|
+| 2026-12-01 | Morning | 101/59 | 73 | — | Normal range (<120/80); on the low side of normal — fine without symptoms. |
+| 2026-11-30 | Afternoon | 109/68 | 82 | — | Normal range (<120/80). |
+
+------|------|----------------------|-------|-------|
 | 2026-12-01 | Morning | 101/59 | — | Normal range (<120/80); on the low side of normal — fine without symptoms. |
 | 2026-11-30 | Afternoon | 109/68 | — | Normal range (<120/80). |
 

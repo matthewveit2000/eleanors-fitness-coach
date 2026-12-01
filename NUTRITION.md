@@ -31,14 +31,14 @@ Eleanor does **not** food prep. To hit 130g protein inside a tighter 1,500 kcal 
 
 ---
 
-## Shift-Work Nutrition Strategy (6 ON / 8 OFF)
+## Shift-Work Nutrition Strategy (3 shifts / 4 gym days per week)
 
 - **On Shift Days (12-Hour Hospital Runs):**
   - High physical step count (10k–15k steps).
   - Pack portable liquid protein (Fairlife shakes), lactose-free milk drinks, and easy snacks.
   - Rely on cafeteria or deli choices with clear lean proteins (grilled chicken, turkey sandwich, egg scrambles).
   - Keep hydration high with water and electrolytes to prevent fatigue-driven snacking.
-- **On Off Days (8-Day Rest & Recovery Stretch):**
+- **On Gym Days (4 per week):**
   - Cook simple fresh meals or dine out socially without stress.
   - Distribute ~130g protein evenly across 3–4 meals.
 
