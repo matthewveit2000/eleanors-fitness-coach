@@ -3,116 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f5f2">
+  <meta name="theme-color" content="#fff5f8">
   <title>Eleanor's Fitness Hub</title>
   <style>
-    /* ================= Design tokens ================= */
+    /* ================= Design tokens (soft pastel / blush theme) ================= */
     :root {
       color-scheme: light;
-      --bg: #f6f5f2;
+      --bg: #fff5f8;
       --surface: #ffffff;
-      --surface-2: #f1efeb;
-      --surface-3: #e7e4de;
-      --ink: #1d1d1f;
-      --ink-soft: #5f5f66;
-      --ink-faint: #8a8a91;
-      --border: #e6e3dd;
-      --shadow: 0 1px 2px rgba(20, 20, 30, 0.04), 0 6px 20px rgba(20, 20, 30, 0.06);
+      --surface-2: #fdeef4;
+      --surface-3: #f9dfea;
+      --ink: #3d2a3b;
+      --ink-soft: #7a6275;
+      --ink-faint: #a68d9f;
+      --border: #f6dce7;
+      --shadow: 0 2px 4px rgba(217, 110, 160, 0.06), 0 10px 26px rgba(217, 110, 160, 0.12);
 
-      --accent: #6a4ce2;          /* brand / UI accent (violet) */
-      --accent-soft: rgba(106, 76, 226, 0.10);
+      --accent: #d9609a;          /* rose */
+      --accent-soft: rgba(217, 96, 154, 0.12);
       --on-accent: #ffffff;
 
-      /* data series (validated reference palette, light steps) */
-      --series-1: #257de0;        /* calories, systolic, weight */
-      --series-2: #f47230;        /* diastolic */
-      --series-protein: #008a17;
-      --series-fat: #f2a600;
-      --series-carbs: #6a4ce2;
-      --series-fiber: #00b894;
-      --series-sodium: #8a8a91;
+      /* chart lines (mid-tone so they stay readable on white) */
+      --series-1: #e0709f;        /* calories, weight, morning MAP */
+      --series-2: #9b84e8;        /* afternoon MAP */
 
-      /* status (fixed) */
-      --good: #0aac23;
-      --good-ink: #006c10;
-      --good-soft: rgba(10, 172, 35, 0.10);
-      --warning: #fbb315;
-      --warning-ink: #8a5a00;
-      --warning-soft: rgba(251, 179, 21, 0.14);
-      --serious: #f18a59;
-      --critical: #dc3c3d;
-      --critical-soft: rgba(220, 60, 61, 0.10);
+      /* macro pastels */
+      --series-protein: #8fdcc0;  /* mint */
+      --series-carbs: #c3b0f5;    /* lavender */
+      --series-fat: #ffcf94;      /* peach */
+      --series-fiber: #96d4ee;    /* baby blue */
+      --series-sodium: #d2bccb;   /* dusty mauve */
+      --series-kcal: #f6a8c6;     /* pink */
 
-      --grid: #ecebe7;
-      --radius: 18px;
-      --radius-sm: 12px;
-      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      /* status */
+      --good: #7fd3ac;
+      --good-ink: #2d8a62;
+      --good-soft: rgba(127, 211, 172, 0.22);
+      --warning: #ffcf94;
+      --warning-ink: #a2641b;
+      --warning-soft: rgba(255, 207, 148, 0.30);
+      --serious: #ff9fb0;
+      --critical: #e05577;
+      --critical-soft: rgba(224, 85, 119, 0.12);
+
+      --grid: #f8e4ec;
+      --radius: 24px;
+      --radius-sm: 16px;
+      --sans: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", "Nunito", Roboto, Helvetica, Arial, sans-serif;
       --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, monospace;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --bg: #111113;
-        --surface: #1b1b1e;
-        --surface-2: #242428;
-        --surface-3: #2f2f34;
-        --ink: #f2f2f4;
-        --ink-soft: #a6a6ae;
-        --ink-faint: #7c7c84;
-        --border: #2c2c31;
-        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-        --accent: #9887ef;
-        --accent-soft: rgba(152, 135, 239, 0.16);
-        --on-accent: #111113;
-        --series-1: #338ced;
-        --series-2: #e76624;
-        --series-protein: #0aac23;
-        --series-fat: #d28e05;
-        --series-carbs: #9887ef;
-        --series-fiber: #00a888;
-        --series-sodium: #7c7c84;
-        --good-ink: #3fd457;
-        --good-soft: rgba(10, 172, 35, 0.16);
-        --warning-ink: #fbb315;
-        --warning-soft: rgba(251, 179, 21, 0.14);
-        --critical-soft: rgba(220, 60, 61, 0.18);
-        --grid: #26262b;
+        --bg: #1c1420;
+        --surface: #29202c;
+        --surface-2: #342a38;
+        --surface-3: #43364a;
+        --ink: #fbeff5;
+        --ink-soft: #c4aebd;
+        --ink-faint: #8f7a8b;
+        --border: #3b2e40;
+        --shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.3);
+        --accent: #f08fbb;
+        --accent-soft: rgba(240, 143, 187, 0.16);
+        --on-accent: #2a1a26;
+        --series-1: #f08fbb;
+        --series-2: #b7a3f5;
+        --series-protein: #7fd4b5;
+        --series-carbs: #b9a4f0;
+        --series-fat: #f5c286;
+        --series-fiber: #86c9e6;
+        --series-sodium: #9d8797;
+        --series-kcal: #f08fbb;
+        --good-ink: #8fe0b9;
+        --good-soft: rgba(127, 211, 172, 0.18);
+        --warning-ink: #ffd49c;
+        --warning-soft: rgba(255, 207, 148, 0.16);
+        --critical-soft: rgba(224, 85, 119, 0.2);
+        --grid: #342a38;
       }
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #111113;
-      --surface: #1b1b1e;
-      --surface-2: #242428;
-      --surface-3: #2f2f34;
-      --ink: #f2f2f4;
-      --ink-soft: #a6a6ae;
-      --ink-faint: #7c7c84;
-      --border: #2c2c31;
-      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-      --accent: #9887ef;
-      --accent-soft: rgba(152, 135, 239, 0.16);
-      --on-accent: #111113;
-      --series-1: #338ced;
-      --series-2: #e76624;
-      --series-protein: #0aac23;
-      --series-fat: #d28e05;
-      --series-carbs: #9887ef;
-      --series-fiber: #00a888;
-      --series-sodium: #7c7c84;
-      --good-ink: #3fd457;
-      --good-soft: rgba(10, 172, 35, 0.16);
-      --warning-ink: #fbb315;
-      --warning-soft: rgba(251, 179, 21, 0.14);
-      --critical-soft: rgba(220, 60, 61, 0.18);
-      --grid: #26262b;
+      --bg: #1c1420;
+      --surface: #29202c;
+      --surface-2: #342a38;
+      --surface-3: #43364a;
+      --ink: #fbeff5;
+      --ink-soft: #c4aebd;
+      --ink-faint: #8f7a8b;
+      --border: #3b2e40;
+      --shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.3);
+      --accent: #f08fbb;
+      --accent-soft: rgba(240, 143, 187, 0.16);
+      --on-accent: #2a1a26;
+      --series-1: #f08fbb;
+      --series-2: #b7a3f5;
+      --series-protein: #7fd4b5;
+      --series-carbs: #b9a4f0;
+      --series-fat: #f5c286;
+      --series-fiber: #86c9e6;
+      --series-sodium: #9d8797;
+      --series-kcal: #f08fbb;
+      --good-ink: #8fe0b9;
+      --good-soft: rgba(127, 211, 172, 0.18);
+      --warning-ink: #ffd49c;
+      --warning-soft: rgba(255, 207, 148, 0.16);
+      --critical-soft: rgba(224, 85, 119, 0.2);
+      --grid: #342a38;
     }
 
     /* ================= Base ================= */
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-text-size-adjust: 100%; }
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(520px 320px at 100% -40px, rgba(246, 168, 198, 0.35), transparent 70%),
+        radial-gradient(480px 300px at -10% 120px, rgba(195, 176, 245, 0.28), transparent 70%),
+        var(--bg);
+      background-attachment: fixed;
       color: var(--ink);
       font-family: var(--sans);
       font-size: 15px;
@@ -131,7 +140,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 22px 0 6px;
     }
-    .hello { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .hello { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; background: linear-gradient(90deg, #e0709f, #9b84e8); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
     .today-line { font-size: 0.9rem; color: var(--ink-soft); margin-top: 2px; }
     .icon-btns { display: flex; gap: 8px; flex-shrink: 0; }
     .icon-btn {
@@ -141,6 +150,11 @@
       font-size: 1.05rem; box-shadow: var(--shadow);
     }
     .icon-btn:hover { background: var(--surface-2); }
+    .card { border-color: transparent; }
+    .tile { border-color: transparent; }
+    .rec-hero { border-radius: 28px; }
+    .fill { background-image: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0)); }
+    .track { height: 10px; background: var(--surface-2); }
     .sync-note { display: block; font-size: 0.72rem; color: var(--ink-faint); padding: 2px 0 14px; }
 
     /* ================= Tabs ================= */
@@ -251,7 +265,7 @@
     /* ================= Train ================= */
     .rec-hero {
       border-radius: var(--radius); padding: 20px; margin-bottom: 14px; color: #fff;
-      background: linear-gradient(135deg, #6a4ce2 0%, #257de0 100%);
+      background: linear-gradient(135deg, #f58fb8 0%, #b79cf0 100%);
       box-shadow: var(--shadow);
     }
     .rec-hero .rh-date { font-size: 0.78rem; opacity: 0.85; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
@@ -262,7 +276,7 @@
     .cycle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
     .cyc { background: rgba(255,255,255,0.14); border-radius: 12px; padding: 7px 4px; text-align: center; font-size: 0.7rem; font-weight: 600; line-height: 1.25; opacity: 0.75; }
     .cyc b { display: block; font-size: 0.95rem; }
-    .cyc.now { background: #fff; color: #3b2a9a; opacity: 1; }
+    .cyc.now { background: #fff; color: #c2467f; opacity: 1; }
     .ss-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-faint); margin: 12px 0 2px; }
     .ss-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 12px; }
     .why { font-size: 0.86rem; color: var(--ink-soft); padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-sm); margin-bottom: 12px; }
@@ -365,7 +379,7 @@
 <div class="wrap">
   <header class="top">
     <div>
-      <div class="hello">Hi Eleanor 👋</div>
+      <div><span class="hello">Hi Eleanor</span> <span style="font-size:1.5rem">🌸</span></div>
       <div class="today-line" id="today-line">&nbsp;</div>
     </div>
     <div class="icon-btns">
@@ -391,7 +405,7 @@
         <div class="ring-wrap" aria-hidden="true">
           <svg viewBox="0 0 148 148">
             <circle cx="74" cy="74" r="64" fill="none" stroke="var(--surface-2)" stroke-width="14"></circle>
-            <circle id="ring-cal" cx="74" cy="74" r="64" fill="none" stroke="var(--series-1)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 402"></circle>
+            <circle id="ring-cal" cx="74" cy="74" r="64" fill="none" stroke="var(--series-kcal)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 402"></circle>
           </svg>
           <div class="ring-center">
             <div class="ring-big num" id="ring-big">1,500</div>
@@ -409,7 +423,7 @@
           <div class="hs-row">
             <svg class="mini-ring" viewBox="0 0 46 46" aria-hidden="true">
               <circle cx="23" cy="23" r="19" fill="none" stroke="var(--surface-2)" stroke-width="6"></circle>
-              <circle id="ring-eaten" cx="23" cy="23" r="19" fill="none" stroke="var(--series-1)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 120"></circle>
+              <circle id="ring-eaten" cx="23" cy="23" r="19" fill="none" stroke="var(--series-kcal)" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 120"></circle>
             </svg>
             <div><div class="hs-val num" id="hs-eaten">0</div><div class="hs-lbl">kcal eaten of 1,500</div></div>
           </div>
@@ -594,9 +608,9 @@
 <!-- Bottom tab bar -->
 <nav class="tabbar" aria-label="Sections">
   <div class="tabbar-inner">
-    <button class="tab active" data-tab="today" onclick="showTab('today')"><span class="ti">🍽️</span>Today</button>
-    <button class="tab" data-tab="train" onclick="showTab('train')"><span class="ti">🏋️</span>Train</button>
-    <button class="tab" data-tab="progress" onclick="showTab('progress')"><span class="ti">📈</span>Progress</button>
+    <button class="tab active" data-tab="today" onclick="showTab('today')"><span class="ti">🌷</span>Today</button>
+    <button class="tab" data-tab="train" onclick="showTab('train')"><span class="ti">💪</span>Train</button>
+    <button class="tab" data-tab="progress" onclick="showTab('progress')"><span class="ti">✨</span>Progress</button>
   </div>
 </nav>
 
@@ -1047,7 +1061,9 @@
 
   function setRing(id, frac, circ) {
     var f = Math.max(0, Math.min(1, frac));
-    document.getElementById(id).setAttribute('stroke-dasharray', (f * circ) + ' ' + circ);
+    var node = document.getElementById(id);
+    node.setAttribute('stroke-dasharray', (f * circ) + ' ' + circ);
+    node.style.opacity = f > 0 ? 1 : 0;
   }
 
   function renderToday() {
@@ -1062,7 +1078,7 @@
     var rem = TARGETS.kcal - t.kcal;
     var C = 2 * Math.PI * 64, c = 2 * Math.PI * 19;
     setRing('ring-cal', t.kcal / TARGETS.kcal, C);
-    document.getElementById('ring-cal').setAttribute('stroke', rem < 0 ? 'var(--serious)' : 'var(--series-1)');
+    document.getElementById('ring-cal').setAttribute('stroke', rem < 0 ? 'var(--serious)' : 'var(--series-kcal)');
     document.getElementById('ring-big').textContent = fmt(Math.abs(rem));
     document.getElementById('ring-small').textContent = rem < 0 ? 'kcal over' : 'kcal left';
     setRing('ring-pro', t.protein / TARGETS.protein, c);
@@ -1102,7 +1118,7 @@
       var val = el('span', { 'class': 'macro-val num' }, fmt(v) + ' / ' + fmt(tgt) + d.u + (d.limit && over ? ' ⚠️' : ''));
       head.appendChild(nm); head.appendChild(val);
       var tr = el('div', { 'class': 'track' });
-      var fill = el('div', { 'class': 'fill', style: 'width:' + Math.min(100, v / tgt * 100) + '%; background:' + (d.limit && over ? 'var(--critical)' : d.c) });
+      var fill = el('div', { 'class': 'fill', style: 'width:' + Math.min(100, v / tgt * 100) + '%; background:' + (d.limit && over ? 'var(--serious)' : d.c) });
       tr.appendChild(fill); row.appendChild(head); row.appendChild(tr); mw.appendChild(row);
     });
     document.getElementById('macro-sub').textContent = fmt(t.kcal) + ' / ' + fmt(TARGETS.kcal) + ' kcal';
@@ -1340,7 +1356,7 @@
       });
       if (s.endLabel && pts.length) {
         var last = pts[pts.length - 1];
-        var tx = sv('text', { x: X(last.date) + 9, y: Y(last.v) + 4, 'font-size': 11.5, 'font-weight': 700, fill: cssVar('--ink') });
+        var tx = sv('text', { x: X(last.date) + 9, y: Y(last.v) + 4, 'font-size': 11.5, 'font-weight': 700, fill: cssVar('--ink'), stroke: surf, 'stroke-width': 4, 'paint-order': 'stroke', 'stroke-linejoin': 'round' });
         tx.textContent = s.endLabel(last.v); svg.appendChild(tx);
       }
     });
