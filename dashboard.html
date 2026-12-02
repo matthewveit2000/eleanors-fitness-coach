@@ -990,6 +990,8 @@
     if (sys >= 140 || dia >= 90) return { label: 'High — stage 2', cls: 'critical', icon: '⚠️' };
     if (sys >= 130 || dia >= 80) return { label: 'High — stage 1', cls: 'warning', icon: '⚠️' };
     if (sys >= 120) return { label: 'Elevated', cls: 'warning', icon: '▲' };
+    if (sys < 90 || dia < 55) return { label: 'Low — mention to a clinician', cls: 'warning', icon: '▼' };
+    if (sys < 100 || dia < 60) return { label: 'Low-normal', cls: 'good', icon: '✓' };
     return { label: 'Normal', cls: 'good', icon: '✓' };
   }
 
