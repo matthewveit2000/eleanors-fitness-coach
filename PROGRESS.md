@@ -25,12 +25,9 @@ _Last updated: 2026-12-01_
 
 | Date | Time | Systolic / Diastolic | MAP | Pulse | Notes |
 |------|------|----------------------|-----|-------|-------|
+| 2026-12-01 | Afternoon | 108/68 | 81 | — | Normal range (<120/80); time assumed from clock (10 PM MT, logged as Afternoon/evening). |
 | 2026-12-01 | Morning | 101/59 | 73 | — | Normal range (<120/80); on the low side of normal — fine without symptoms. |
 | 2026-11-30 | Afternoon | 109/68 | 82 | — | Normal range (<120/80). |
-
-------|------|----------------------|-------|-------|
-| 2026-12-01 | Morning | 101/59 | — | Normal range (<120/80); on the low side of normal — fine without symptoms. |
-| 2026-11-30 | Afternoon | 109/68 | — | Normal range (<120/80). |
 
 ---
 
