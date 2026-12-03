@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#fff5f8">
+  <meta name="theme-color" content="#eff6e4">
   <title>Eleanor's Fitness Hub</title>
   <style>
     /* ================= Design tokens (soft pastel / blush theme) ================= */
     :root {
       color-scheme: light;
-      --bg: #fff5f8;
+      --bg: #eff6e4;
       --surface: #ffffff;
-      --surface-2: #fdeef4;
-      --surface-3: #f9dfea;
-      --ink: #3d2a3b;
-      --ink-soft: #7a6275;
-      --ink-faint: #a68d9f;
-      --border: #f6dce7;
-      --shadow: 0 2px 4px rgba(217, 110, 160, 0.06), 0 10px 26px rgba(217, 110, 160, 0.12);
+      --surface-2: #e8f1da;
+      --surface-3: #dbe8c8;
+      --ink: #2f3b2c;
+      --ink-soft: #66755f;
+      --ink-faint: #94a38c;
+      --border: #e0ebd0;
+      --shadow: 0 2px 4px rgba(110, 150, 80, 0.07), 0 10px 26px rgba(110, 150, 80, 0.13);
 
       --accent: #d9609a;          /* rose */
       --accent-soft: rgba(217, 96, 154, 0.12);
@@ -46,7 +46,7 @@
       --critical: #e05577;
       --critical-soft: rgba(224, 85, 119, 0.12);
 
-      --grid: #f8e4ec;
+      --grid: #e4eed6;
       --radius: 24px;
       --radius-sm: 16px;
       --sans: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", "Nunito", Roboto, Helvetica, Arial, sans-serif;
@@ -55,14 +55,14 @@
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
         color-scheme: dark;
-        --bg: #1c1420;
-        --surface: #29202c;
-        --surface-2: #342a38;
-        --surface-3: #43364a;
-        --ink: #fbeff5;
-        --ink-soft: #c4aebd;
-        --ink-faint: #8f7a8b;
-        --border: #3b2e40;
+        --bg: #172019;
+        --surface: #212c23;
+        --surface-2: #2b382d;
+        --surface-3: #374739;
+        --ink: #f0f8ea;
+        --ink-soft: #b4c4ac;
+        --ink-faint: #81907a;
+        --border: #2f3d31;
         --shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.3);
         --accent: #f08fbb;
         --accent-soft: rgba(240, 143, 187, 0.16);
@@ -80,19 +80,19 @@
         --warning-ink: #ffd49c;
         --warning-soft: rgba(255, 207, 148, 0.16);
         --critical-soft: rgba(224, 85, 119, 0.2);
-        --grid: #342a38;
+        --grid: #2b382d;
       }
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #1c1420;
-      --surface: #29202c;
-      --surface-2: #342a38;
-      --surface-3: #43364a;
-      --ink: #fbeff5;
-      --ink-soft: #c4aebd;
-      --ink-faint: #8f7a8b;
-      --border: #3b2e40;
+      --bg: #172019;
+      --surface: #212c23;
+      --surface-2: #2b382d;
+      --surface-3: #374739;
+      --ink: #f0f8ea;
+      --ink-soft: #b4c4ac;
+      --ink-faint: #81907a;
+      --border: #2f3d31;
       --shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.3);
       --accent: #f08fbb;
       --accent-soft: rgba(240, 143, 187, 0.16);
@@ -110,7 +110,7 @@
       --warning-ink: #ffd49c;
       --warning-soft: rgba(255, 207, 148, 0.16);
       --critical-soft: rgba(224, 85, 119, 0.2);
-      --grid: #342a38;
+      --grid: #2b382d;
     }
 
     /* ================= Base ================= */
@@ -118,8 +118,8 @@
     html { -webkit-text-size-adjust: 100%; }
     body {
       background:
-        radial-gradient(520px 320px at 100% -40px, rgba(246, 168, 198, 0.35), transparent 70%),
-        radial-gradient(480px 300px at -10% 120px, rgba(195, 176, 245, 0.28), transparent 70%),
+        radial-gradient(520px 320px at 100% -40px, rgba(168, 208, 128, 0.40), transparent 70%),
+        radial-gradient(480px 300px at -10% 120px, rgba(214, 234, 184, 0.45), transparent 70%),
         var(--bg);
       background-attachment: fixed;
       color: var(--ink);
