@@ -54,7 +54,10 @@ Populates automatically as gym sessions are logged. Suggested working weights in
 
 | Exercise | Est. 1RM | Confidence | Based on (weight x reps, date) |
 |---|---|---|---|
-| _No exercises logged yet_ | — | — | Populates automatically from logged sets |
+| Leg Extension | ~139 lb | Provisional (1 session) | 110 × 8, 2026-12-02 |
+| Leg Curl | ~89 lb | Provisional (1 session) | 70 × 8, 2026-12-02 |
+| Sumo Squat | ~57 lb | Provisional (1 session) | 45 × 8, 2026-12-02 |
+| Triceps Extension | ~19 lb | Provisional (1 session) | 15 × 8, 2026-12-02 |
 
 ---
 

@@ -503,6 +503,16 @@
     <div class="card" id="workout-log">
       <!-- One callout per logged session (AGENTS.md §5). Newest first. -->
       <div class="callout info">
+        <strong>2026-12-02 — Gym (mixed lower body + triceps, 30 min)</strong>
+        <ul>
+          <li>Leg Extension: 3 × 8 @ 110 lb</li>
+          <li>Leg Curl: 3 × 8 @ 70 lb</li>
+          <li>Sumo Squat: 3 × 8 @ 45 lb</li>
+          <li>Triceps Extension: 3 × 8 @ 15 lb</li>
+          <li>Notes: 30 min strength; a mix of cycle days, so the 4-day cycle stays put</li>
+        </ul>
+      </div>
+      <div class="callout info">
         <strong>2026-12-01 — Zone 2 Cardio (Stair Stepper)</strong>
         <ul>
           <li>Stair Stepper — 60 min Zone 2</li>
@@ -941,25 +951,25 @@
   // Today's workout recommendation — refreshed daily after the first meal log (AGENTS.md §11)
   var WORKOUT_REC = {
     date: '2026-12-03',
-    cycleDay: 1,
-    headline: 'Lower A + 60 min Zone 2',
+    cycleDay: 2,
+    headline: 'Upper A + 60 min Zone 2',
     gym: 'Yellowstone Fitness · Billings',
     totalTime: '~80 min total',
     lift: {
-      title: 'Lower A — Glutes & Hamstrings',
+      title: 'Upper A — Chest, Back, Shoulders & Biceps',
       duration: '20 min',
-      why: '<strong>Why:</strong> two quick supersets hit your top-priority glutes and hamstrings, then get you to Zone 2 — the main event for a lower resting heart rate and Hyrox stamina.',
+      why: '<strong>Why:</strong> you just hit quads, hamstrings, glutes and triceps, so legs get a rest day and upper body is next in the cycle. Two quick supersets, then Zone 2.',
       supersets: [
         { label: 'Superset 1 · 3 rounds', items: [
-          { name: 'Barbell Hip Thrust', reps: '8–10', cue: 'Pause 1 sec at the top, chin tucked.' },
-          { name: 'Seated Leg Curl', reps: '10–12', cue: 'Slow 3-second lowering.' }
+          { name: 'Incline Dumbbell Press', reps: '8–10', cue: 'Elbows ~45° from your sides; control the way down.' },
+          { name: 'Lat Pulldown', reps: '8–12', cue: 'Pull to your upper chest, shoulders down.' }
         ] },
         { label: 'Superset 2 · 3 rounds', items: [
-          { name: 'Leg Press', reps: '10–12', cue: 'Feet high and wide to bias glutes.' },
-          { name: 'Dead Bug', reps: '10 / side', cue: 'Low back stays pressed to the floor.' }
+          { name: 'Dumbbell Lateral Raise', reps: '12–15', cue: 'Lead with the elbows, stop at shoulder height.' },
+          { name: 'Dumbbell Curl', reps: '10–12', cue: 'No swinging — squeeze at the top.' }
         ] }
       ],
-      load: 'Go straight from A to B, rest ~60 s, repeat. No lifts logged yet — pick weights that leave 1–2 reps in the tank on round 3, and tell me what you used so I can set exact numbers.'
+      load: 'Go straight from A to B, rest ~60 s, repeat. No upper-body lifts logged yet — pick weights that leave 1–2 reps in the tank on round 3, and tell me what you used so I can set exact numbers.'
     },
     cardio: {
       title: 'Bike + elliptical',
@@ -971,7 +981,7 @@
       why: '<strong>Why:</strong> an hour of easy aerobic work is the biggest lever for a lower resting heart rate and a bigger Hyrox engine — and it won\'t cut into recovery.',
       alt: 'Swap option: incline walk, rower or easy pool laps — mixing two machines is fine.'
     },
-    shiftDay: 'No gym that day — your 10k+ floor steps are the cardio. Day 1 waits for your next gym day.'
+    shiftDay: 'No gym that day — your 10k+ floor steps are the cardio. Day 2 waits for your next gym day.'
   };
 
   // =====================================================================
