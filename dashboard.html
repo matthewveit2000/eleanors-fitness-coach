@@ -19,12 +19,12 @@
       --border: #e0ebd0;
       --shadow: 0 2px 4px rgba(110, 150, 80, 0.07), 0 10px 26px rgba(110, 150, 80, 0.13);
 
-      --accent: #d9609a;          /* rose */
-      --accent-soft: rgba(217, 96, 154, 0.12);
+      --accent: #2f7d4f;          /* forest green */
+      --accent-soft: rgba(47, 125, 79, 0.12);
       --on-accent: #ffffff;
 
       /* chart lines (mid-tone so they stay readable on white) */
-      --series-1: #e0709f;        /* calories, weight, after-sleep MAP */
+      --series-1: #3f8f5f;        /* calories, weight, after-sleep MAP */
       --series-2: #9b84e8;        /* baseline MAP */
 
       /* macro pastels */
@@ -33,7 +33,7 @@
       --series-fat: #ffcf94;      /* peach */
       --series-fiber: #96d4ee;    /* baby blue */
       --series-sodium: #d2bccb;   /* dusty mauve */
-      --series-kcal: #f6a8c6;     /* pink */
+      --series-kcal: #4f9c6d;     /* green */
 
       /* status */
       --good: #7fd3ac;
@@ -42,7 +42,7 @@
       --warning: #ffcf94;
       --warning-ink: #a2641b;
       --warning-soft: rgba(255, 207, 148, 0.30);
-      --serious: #ff9fb0;
+      --serious: #f2a07c;
       --critical: #e05577;
       --critical-soft: rgba(224, 85, 119, 0.12);
 
@@ -64,17 +64,17 @@
         --ink-faint: #81907a;
         --border: #2f3d31;
         --shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.3);
-        --accent: #f08fbb;
-        --accent-soft: rgba(240, 143, 187, 0.16);
-        --on-accent: #2a1a26;
-        --series-1: #f08fbb;
+        --accent: #86d4a6;
+        --accent-soft: rgba(134, 212, 166, 0.16);
+        --on-accent: #10261a;
+        --series-1: #7fcf9f;
         --series-2: #b7a3f5;
         --series-protein: #7fd4b5;
         --series-carbs: #b9a4f0;
         --series-fat: #f5c286;
         --series-fiber: #86c9e6;
         --series-sodium: #9d8797;
-        --series-kcal: #f08fbb;
+        --series-kcal: #7fcf9f;
         --good-ink: #8fe0b9;
         --good-soft: rgba(127, 211, 172, 0.18);
         --warning-ink: #ffd49c;
@@ -94,17 +94,17 @@
       --ink-faint: #81907a;
       --border: #2f3d31;
       --shadow: 0 2px 4px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.3);
-      --accent: #f08fbb;
-      --accent-soft: rgba(240, 143, 187, 0.16);
-      --on-accent: #2a1a26;
-      --series-1: #f08fbb;
+      --accent: #86d4a6;
+      --accent-soft: rgba(134, 212, 166, 0.16);
+      --on-accent: #10261a;
+      --series-1: #7fcf9f;
       --series-2: #b7a3f5;
       --series-protein: #7fd4b5;
       --series-carbs: #b9a4f0;
       --series-fat: #f5c286;
       --series-fiber: #86c9e6;
       --series-sodium: #9d8797;
-      --series-kcal: #f08fbb;
+      --series-kcal: #7fcf9f;
       --good-ink: #8fe0b9;
       --good-soft: rgba(127, 211, 172, 0.18);
       --warning-ink: #ffd49c;
@@ -140,7 +140,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 22px 0 6px;
     }
-    .hello { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; background: linear-gradient(90deg, #e0709f, #9b84e8); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
+    .hello { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; background: linear-gradient(90deg, #2f7d4f, #5ea57a); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
     .today-line { font-size: 0.9rem; color: var(--ink-soft); margin-top: 2px; }
     .icon-btns { display: flex; gap: 8px; flex-shrink: 0; }
     .icon-btn {
@@ -265,7 +265,7 @@
     /* ================= Train ================= */
     .rec-hero {
       border-radius: var(--radius); padding: 20px; margin-bottom: 14px; color: #fff;
-      background: linear-gradient(135deg, #f58fb8 0%, #b79cf0 100%);
+      background: linear-gradient(135deg, #2f7d4f 0%, #6fb487 100%);
       box-shadow: var(--shadow);
     }
     .rec-hero .rh-date { font-size: 0.78rem; opacity: 0.85; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
@@ -276,7 +276,7 @@
     .cycle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 14px; }
     .cyc { background: rgba(255,255,255,0.14); border-radius: 12px; padding: 7px 4px; text-align: center; font-size: 0.7rem; font-weight: 600; line-height: 1.25; opacity: 0.75; }
     .cyc b { display: block; font-size: 0.95rem; }
-    .cyc.now { background: #fff; color: #c2467f; opacity: 1; }
+    .cyc.now { background: #fff; color: #2b6e46; opacity: 1; }
     .ss-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-faint); margin: 12px 0 2px; }
     .ss-box { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 12px; }
     .why { font-size: 0.86rem; color: var(--ink-soft); padding: 10px 12px; background: var(--surface-2); border-radius: var(--radius-sm); margin-bottom: 12px; }
@@ -940,6 +940,7 @@
 
   // Blood pressure readings (mmHg), newest first. pulse: null when not given.
   var BP_LOG = [
+    { date: '2026-12-03', time: 'After sleep', sys: 92, dia: 58, pulse: null, notes: 'Waking reading · low side of normal' },
     { date: '2026-12-02', time: 'After sleep', sys: 93, dia: 58, pulse: null, notes: 'Lowest so far · MAP at bottom of range' },
     { date: '2026-12-01', time: 'Baseline', sys: 108, dia: 68, pulse: null, notes: 'Normal range' },
     { date: '2026-12-01', time: 'After sleep', sys: 101, dia: 59, pulse: null, notes: 'Normal range · low side of normal' },

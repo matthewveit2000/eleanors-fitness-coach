@@ -1,6 +1,6 @@
 # Progress — Eleanor
 
-_Last updated: 2026-12-02_
+_Last updated: 2026-12-03_
 
 ## Bodyweight / Measurements (Weekly Weigh-In)
 | Date | Weight | Notes |
@@ -25,6 +25,7 @@ _Last updated: 2026-12-02_
 
 | Date | Time | Systolic / Diastolic | MAP | Pulse | Notes |
 |------|------|----------------------|-----|-------|-------|
+| 2026-12-03 | After sleep | 92/58 | 69 | — | Waking reading; second low-side reading in a row (MAP just under the typical 70). Check for dizziness/lightheadedness; watch the trend. |
 | 2026-12-02 | After sleep | 93/58 | 70 | — | Lowest reading so far; MAP at the bottom of the typical 70–100 range. Diastolic just under 60 — check for dizziness/lightheadedness. |
 | 2026-12-01 | Baseline | 108/68 | 81 | — | Normal range (<120/80); time assumed from clock (10 PM MT, logged as Baseline). |
 | 2026-12-01 | After sleep | 101/59 | 73 | — | Normal range (<120/80); on the low side of normal — fine without symptoms. |
