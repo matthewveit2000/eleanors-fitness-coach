@@ -117,11 +117,11 @@ number is a real injury/frustration risk, not just a data-quality nit.
 
 ### 4b. Blood pressure entries
 
-Log in `PROGRESS.md` → "Blood Pressure Log" (newest first). Columns: date (Mountain Time, §2), time = **Morning** or **Afternoon**, `systolic/diastolic` (mmHg), MAP, pulse if given, and context notes.
-- **Morning vs Afternoon:** use what she says ("this morning", "after work"). If she doesn't say, use the Mountain Time clock when the message arrives (before 12:00 → Morning, otherwise Afternoon) and state that assumption in the reply. Evening readings count as Afternoon.
+Log in `PROGRESS.md` → "Blood Pressure Log" (newest first). Columns: date (Mountain Time, §2), type = **After sleep** (taken right after waking) or **Baseline** (a later, rested reading), `systolic/diastolic` (mmHg), MAP, pulse if given, and context notes.
+- **After sleep vs Baseline:** use what she says (e.g. "after sleep" / "this morning when I woke up" → After sleep; "baseline" / "this afternoon" / "after work" → Baseline). If she doesn't say, use the Mountain Time clock when the message arrives (before 12:00 → After sleep, otherwise Baseline) and state that assumption in the reply. (Renamed 2026-12-03 from Morning/Afternoon; older rows were converted 1:1.)
 - **MAP** = (systolic + 2 × diastolic) / 3, rounded to the nearest whole number. Typical healthy range is ~70–100 mmHg.
 - Never fill in a missing value (pulse) — leave `—`.
-- Mirror every reading into the dashboard's `BP_LOG` array (newest first, `time: 'Morning'|'Afternoon'`, `pulse: null` when not given). The Progress tab computes MAP itself and renders the morning/afternoon log and the MAP trend chart from it (§5).
+- Mirror every reading into the dashboard's `BP_LOG` array (newest first, `time: 'After sleep'|'Baseline'`, `pulse: null` when not given). The Progress tab computes MAP itself and renders the morning/afternoon log and the MAP trend chart from it (§5).
 - Don't diagnose; if a reading is ≥130/80 or ≥180/120, say so plainly and suggest following up with a clinician (urgent care/ER for ≥180/120 with symptoms). If MAP is under 65, or she mentions dizziness/fainting with a low reading, suggest checking in with a clinician.
 
 ## 5. Every markdown edit requires a *complete* dashboard sync

@@ -24,8 +24,8 @@
       --on-accent: #ffffff;
 
       /* chart lines (mid-tone so they stay readable on white) */
-      --series-1: #e0709f;        /* calories, weight, morning MAP */
-      --series-2: #9b84e8;        /* afternoon MAP */
+      --series-1: #e0709f;        /* calories, weight, after-sleep MAP */
+      --series-2: #9b84e8;        /* baseline MAP */
 
       /* macro pastels */
       --series-protein: #8fdcc0;  /* mint */
@@ -561,9 +561,9 @@
         <h3 class="card-title">🩺 Blood pressure</h3>
         <span class="chip" id="bp-status-chip"></span>
       </div>
-      <div class="bp-row head"><span>Date</span><span>☀️ Morning</span><span>🌇 Afternoon</span></div>
+      <div class="bp-row head"><span>Date</span><span>🌙 After sleep</span><span>🧘 Baseline</span></div>
       <div id="bp-log"></div>
-      <div class="chart-note">Tell your coach the reading and whether it was morning or afternoon. Normal is under 120/80.</div>
+      <div class="chart-note">Tell your coach the reading and whether it was an after-sleep or baseline reading. Normal is under 120/80.</div>
     </div>
 
     <div class="card" id="map-card">
@@ -572,8 +572,8 @@
         <span class="chip">Mean arterial pressure</span>
       </div>
       <div class="legend">
-        <span><i class="lkey" style="border-color:var(--series-1)"></i>Morning</span>
-        <span><i class="lkey" style="border-color:var(--series-2)"></i>Afternoon</span>
+        <span><i class="lkey" style="border-color:var(--series-1)"></i>After sleep</span>
+        <span><i class="lkey" style="border-color:var(--series-2)"></i>Baseline</span>
         <span><i class="lkey dash" style="border-color:var(--ink-faint)"></i>Typical range 70–100</span>
       </div>
       <div class="chart" id="map-chart"></div>
@@ -940,10 +940,10 @@
 
   // Blood pressure readings (mmHg), newest first. pulse: null when not given.
   var BP_LOG = [
-    { date: '2026-12-02', time: 'Morning', sys: 93, dia: 58, pulse: null, notes: 'Lowest so far · MAP at bottom of range' },
-    { date: '2026-12-01', time: 'Afternoon', sys: 108, dia: 68, pulse: null, notes: 'Normal range' },
-    { date: '2026-12-01', time: 'Morning', sys: 101, dia: 59, pulse: null, notes: 'Normal range · low side of normal' },
-    { date: '2026-11-30', time: 'Afternoon', sys: 109, dia: 68, pulse: null, notes: 'Normal range' }
+    { date: '2026-12-02', time: 'After sleep', sys: 93, dia: 58, pulse: null, notes: 'Lowest so far · MAP at bottom of range' },
+    { date: '2026-12-01', time: 'Baseline', sys: 108, dia: 68, pulse: null, notes: 'Normal range' },
+    { date: '2026-12-01', time: 'After sleep', sys: 101, dia: 59, pulse: null, notes: 'Normal range · low side of normal' },
+    { date: '2026-11-30', time: 'Baseline', sys: 109, dia: 68, pulse: null, notes: 'Normal range' }
   ];
 
   // 4-day strength cycle (20 min each) — mirrors ROUTINE.md
@@ -1225,7 +1225,7 @@
     if (bp) {
       var cat = bpCategory(bp.sys, bp.dia);
       document.getElementById('tile-bp').textContent = bp.sys + '/' + bp.dia;
-      document.getElementById('tile-bp-sub').textContent = cat.icon + ' ' + cat.label + ' · MAP ' + mapOf(bp) + ' · ' + shortDate(bp.date) + ' ' + (bp.time === 'Morning' ? 'AM' : 'PM');
+      document.getElementById('tile-bp-sub').textContent = cat.icon + ' ' + cat.label + ' · MAP ' + mapOf(bp) + ' · ' + shortDate(bp.date) + ' · ' + (bp.time === 'After sleep' ? 'after sleep' : 'baseline');
     } else {
       document.getElementById('tile-bp').textContent = '—';
       document.getElementById('tile-bp-sub').textContent = 'No readings yet';
@@ -1245,7 +1245,7 @@
   function renderTables() {
     var log = document.getElementById('bp-log'); log.innerHTML = '';
     var byDate = {};
-    BP_LOG.forEach(function (b) { (byDate[b.date] = byDate[b.date] || {})[b.time === 'Morning' ? 'am' : 'pm'] = b; });
+    BP_LOG.forEach(function (b) { (byDate[b.date] = byDate[b.date] || {})[b.time === 'After sleep' ? 'am' : 'pm'] = b; });
     var bdates = Object.keys(byDate).sort().reverse();
     if (!bdates.length) log.appendChild(el('div', { 'class': 'empty' }, 'No readings yet.'));
     function slot(b) {
@@ -1268,9 +1268,9 @@
     var chip = document.getElementById('bp-status-chip');
     if (latest) { var c = bpCategory(latest.sys, latest.dia); chip.className = 'chip ' + c.cls; chip.textContent = c.icon + ' Latest: ' + c.label; }
     else { chip.className = 'chip'; chip.textContent = 'No readings'; }
-    var nAm = BP_LOG.filter(function (b) { return b.time === 'Morning'; }).length, nPm = BP_LOG.length - nAm;
+    var nAm = BP_LOG.filter(function (b) { return b.time === 'After sleep'; }).length, nPm = BP_LOG.length - nAm;
     document.getElementById('map-note').textContent = 'MAP = (systolic + 2 × diastolic) ÷ 3. ' + ((nAm < 2 || nPm < 2)
-      ? 'Each line appears once it has two readings (' + nAm + ' morning, ' + nPm + ' afternoon so far).'
+      ? 'Each line appears once it has two readings (' + nAm + ' after-sleep, ' + nPm + ' baseline so far).'
       : 'Hover or tap the chart for values.');
 
     var wt = document.getElementById('weight-table'); wt.innerHTML = '';
@@ -1411,17 +1411,17 @@
     if (!BP_LOG.length) { wrap.innerHTML = ''; wrap.appendChild(el('div', { 'class': 'empty' }, 'No readings yet.')); return; }
     function pts(t) { return BP_LOG.filter(function (b) { return b.time === t; }).map(function (b) { return { date: b.date, v: mapOf(b) }; }); }
     var series = [];
-    var am = pts('Morning'), pm = pts('Afternoon');
-    if (am.length) series.push({ key: 'am', color: '--series-1', values: am, endLabel: function (v) { return 'AM ' + v; } });
-    if (pm.length) series.push({ key: 'pm', color: '--series-2', values: pm, endLabel: function (v) { return 'PM ' + v; } });
+    var am = pts('After sleep'), pm = pts('Baseline');
+    if (am.length) series.push({ key: 'am', color: '--series-1', values: am, endLabel: function (v) { return 'Sleep ' + v; } });
+    if (pm.length) series.push({ key: 'pm', color: '--series-2', values: pm, endLabel: function (v) { return 'Base ' + v; } });
     lineChart(wrap, {
-      aria: 'Mean arterial pressure over time, morning and afternoon readings, in mmHg',
+      aria: 'Mean arterial pressure over time, after-sleep and baseline readings, in mmHg',
       height: 220, pad: 5, rightPad: 58,
       refs: [{ v: 100, label: '100' }, { v: 70, label: '70' }],
       series: series,
       tipRows: function (d) {
-        return BP_LOG.filter(function (b) { return b.date === d; }).sort(function (a, b) { return a.time === 'Morning' ? -1 : 1; }).map(function (b) {
-          return { label: (b.time === 'Morning' ? 'Morning' : 'Afternoon') + ' · ' + b.sys + '/' + b.dia, value: 'MAP ' + mapOf(b), color: cssVar(b.time === 'Morning' ? '--series-1' : '--series-2') };
+        return BP_LOG.filter(function (b) { return b.date === d; }).sort(function (a, b) { return a.time === 'After sleep' ? -1 : 1; }).map(function (b) {
+          return { label: (b.time === 'After sleep' ? 'After sleep' : 'Baseline') + ' · ' + b.sys + '/' + b.dia, value: 'MAP ' + mapOf(b), color: cssVar(b.time === 'After sleep' ? '--series-1' : '--series-2') };
         });
       }
     });

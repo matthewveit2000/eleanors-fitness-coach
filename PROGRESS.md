@@ -21,14 +21,14 @@ _Last updated: 2026-12-02_
 ---
 
 ## Blood Pressure Log
-*Morning and afternoon readings, newest first. MAP (mean arterial pressure) = (systolic + 2 × diastolic) / 3; typical healthy range ~70–100 mmHg. Reference: normal BP is <120/80 mmHg.*
+*"After sleep" (right after waking) and "Baseline" (a later rested reading) readings, newest first. MAP (mean arterial pressure) = (systolic + 2 × diastolic) / 3; typical healthy range ~70–100 mmHg. Reference: normal BP is <120/80 mmHg.*
 
 | Date | Time | Systolic / Diastolic | MAP | Pulse | Notes |
 |------|------|----------------------|-----|-------|-------|
-| 2026-12-02 | Morning | 93/58 | 70 | — | Lowest reading so far; MAP at the bottom of the typical 70–100 range. Diastolic just under 60 — check for dizziness/lightheadedness. |
-| 2026-12-01 | Afternoon | 108/68 | 81 | — | Normal range (<120/80); time assumed from clock (10 PM MT, logged as Afternoon/evening). |
-| 2026-12-01 | Morning | 101/59 | 73 | — | Normal range (<120/80); on the low side of normal — fine without symptoms. |
-| 2026-11-30 | Afternoon | 109/68 | 82 | — | Normal range (<120/80). |
+| 2026-12-02 | After sleep | 93/58 | 70 | — | Lowest reading so far; MAP at the bottom of the typical 70–100 range. Diastolic just under 60 — check for dizziness/lightheadedness. |
+| 2026-12-01 | Baseline | 108/68 | 81 | — | Normal range (<120/80); time assumed from clock (10 PM MT, logged as Baseline). |
+| 2026-12-01 | After sleep | 101/59 | 73 | — | Normal range (<120/80); on the low side of normal — fine without symptoms. |
+| 2026-11-30 | Baseline | 109/68 | 82 | — | Normal range (<120/80). |
 
 ---
 
