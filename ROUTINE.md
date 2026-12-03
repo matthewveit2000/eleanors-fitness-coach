@@ -41,21 +41,22 @@ Do the days in order on gym days; shift days don't advance the cycle.
   stepper · bike/cycling · rower · elliptical · pool laps. Two 30-min machines is fine.
 
 ## Today's Recommendation
-_For: 2026-12-01 (Tue) · cycle Day 1 · written 2026-12-01_
+_For: 2026-12-03 (Thu) · cycle Day 1 (not yet logged as done) · written 2026-12-02_
 
 **Strength — Day 1 · Lower A (20 min)**
 - Superset 1 ×3: Barbell Hip Thrust 8–10 ↔ Seated Leg Curl 10–12
 - Superset 2 ×3: Leg Press 10–12 ↔ Dead Bug 10/side
 - Load: no lifts logged yet → pick weights that leave 1–2 reps in the tank on round 3.
 
-**Zone 2 — 60 min:** 30 min incline walk (10%, 3.0 mph) + 30 min bike, ~120–140 bpm.
+**Zone 2 — 60 min:** 30 min bike + 30 min elliptical (varied from the stair stepper), ~120–140 bpm.
 
 **On shift?** No gym — floor steps are the cardio. The cycle picks up at Day 1 next gym day.
 
 ## Recommendation history
 | For date | Strength | Cardio |
 |---|---|---|
-| 2026-12-01 | Day 1 · Lower A (20 min) — replaces the earlier 45-min lower-body rec | 60 min Z2: incline walk + bike |
+| 2026-12-03 | Day 1 · Lower A (20 min) — strength wasn't logged 12/01, so repeated | 60 min Z2: bike + elliptical |
+| 2026-12-01 | Day 1 · Lower A (20 min) — replaces the earlier 45-min lower-body rec | 60 min Z2: incline walk + bike (done: stair stepper 60 min) |
 | 2026-12-01 | ~~Lower body — glutes & hamstrings (45 min)~~ (superseded same day) | ~~12-3-30 incline walk, 25 min Z2~~ |
 
 ## Rules the coach follows
