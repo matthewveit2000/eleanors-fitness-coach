@@ -41,7 +41,7 @@ Do the days in order on gym days; shift days don't advance the cycle.
   stepper · bike/cycling · rower · elliptical · pool laps. Two 30-min machines is fine.
 
 ## Today's Recommendation
-_For: 2026-12-03 (Thu) · cycle Day 2 · written 2026-12-02 (updated after the 12/02 gym log)_
+_For: 2026-12-04 (Fri) · cycle Day 2 · written 2026-12-04 (no gym session logged 12/03, so Day 2 repeats)_
 
 **Strength — Day 2 · Upper A (20 min)**
 - Superset 1 ×3: Incline DB Press 8–10 ↔ Lat Pulldown 8–12
@@ -56,6 +56,7 @@ _For: 2026-12-03 (Thu) · cycle Day 2 · written 2026-12-02 (updated after the 1
 ## Recommendation history
 | For date | Strength | Cardio |
 |---|---|---|
+| 2026-12-04 | Day 2 · Upper A (20 min) — repeated; nothing logged 12/03 | 60 min Z2: bike + elliptical |
 | 2026-12-03 | Day 2 · Upper A (20 min) — changed from Day 1 after the mixed lower-body session logged 12/02 | 60 min Z2: bike + elliptical |
 | 2026-12-03 | ~~Day 1 · Lower A~~ (superseded 12/02) | 60 min Z2: bike + elliptical |
 | 2026-12-01 | Day 1 · Lower A (20 min) — replaces the earlier 45-min lower-body rec | 60 min Z2: incline walk + bike (done: stair stepper 60 min) |
