@@ -1,6 +1,6 @@
 # Training — Eleanor
 
-_Last updated: 2026-12-01_
+_Last updated: 2026-12-28_
 
 ## The plan: 4 gym days · 20-min strength · 60-min Zone 2
 - **Week shape:** 3 × 12-hour shifts per week (no gym those days) + **4 gym days**.
@@ -41,21 +41,21 @@ Do the days in order on gym days; shift days don't advance the cycle.
   stepper · bike/cycling · rower · elliptical · pool laps. Two 30-min machines is fine.
 
 ## Today's Recommendation
-_For: 2026-12-03 (Thu) · cycle Day 2 · written 2026-12-02 (updated after the 12/02 gym log)_
+_For: 2026-12-28 (Mon) · cycle Day 2 · written 2026-12-28 (nothing logged since 12/02, so Day 2 stays next)_
 
 **Strength — Day 2 · Upper A (20 min)**
 - Superset 1 ×3: Incline DB Press 8–10 ↔ Lat Pulldown 8–12
 - Superset 2 ×3: DB Lateral Raise 12–15 ↔ DB Curl 10–12
 - Load: no upper-body lifts logged yet → pick weights that leave 1–2 reps in the tank on round 3.
-- Logged 12/02 (for reference): leg extension 110×8, leg curl 70×8, sumo squat 45×8, triceps extension 15×8.
 
 **Zone 2 — 60 min:** 30 min bike + 30 min elliptical (varied from the stair stepper), ~120–140 bpm.
 
-**On shift?** No gym — floor steps are the cardio. The cycle picks up at Day 1 next gym day.
+**On shift?** No gym — floor steps are the cardio. Day 2 waits for your next gym day.
 
 ## Recommendation history
 | For date | Strength | Cardio |
 |---|---|---|
+| 2026-12-28 | Day 2 · Upper A (20 min) — carried forward (nothing logged since 12/02) | 60 min Z2: bike + elliptical |
 | 2026-12-03 | Day 2 · Upper A (20 min) — changed from Day 1 after the mixed lower-body session logged 12/02 | 60 min Z2: bike + elliptical |
 | 2026-12-03 | ~~Day 1 · Lower A~~ (superseded 12/02) | 60 min Z2: bike + elliptical |
 | 2026-12-01 | Day 1 · Lower A (20 min) — replaces the earlier 45-min lower-body rec | 60 min Z2: incline walk + bike (done: stair stepper 60 min) |
